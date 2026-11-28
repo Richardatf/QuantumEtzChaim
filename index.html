@@ -694,8 +694,8 @@
         background: #040a09;
       }
       .qasm-output-shell pre {
-        min-height: 440px;
-        max-height: 570px;
+        min-height: 280px;
+        max-height: 440px;
         margin: 0;
         overflow: auto;
         padding: 22px;
@@ -1024,6 +1024,13 @@
         }
         .bridge-step:not(:last-child):after {
           display: none;
+        }
+        .guided-run-steps {
+          grid-template-columns: 1fr;
+        }
+        .output-toolbar {
+          align-items: flex-start;
+          flex-direction: column;
         }
         .qasm-map {
           grid-template-columns: repeat(4, minmax(0, 1fr));
