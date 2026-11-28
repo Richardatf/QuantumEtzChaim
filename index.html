@@ -539,6 +539,40 @@
         border: 1px solid var(--line);
         background: #091411;
       }
+      .guided-run-steps {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1px;
+        margin: 0 0 18px;
+        padding: 1px;
+        list-style: none;
+        border: 1px solid var(--line);
+        background: var(--line);
+      }
+      .guided-run-steps li {
+        min-width: 0;
+        padding: 17px 19px;
+        background: #091411;
+      }
+      .guided-run-steps strong,
+      .guided-run-steps small {
+        display: block;
+      }
+      .guided-run-steps strong {
+        margin-top: 5px;
+        color: var(--ivory);
+        font: 500 14px/1.35 var(--sans);
+      }
+      .guided-run-steps small {
+        margin-top: 5px;
+        color: var(--muted);
+        font: 12px/1.5 var(--sans);
+      }
+      .step-number {
+        color: var(--cyan);
+        font: 10px/1 var(--mono);
+        letter-spacing: 0.12em;
+      }
       .qasm-controls {
         padding: clamp(24px, 4vw, 42px);
         border-right: 1px solid var(--line);
@@ -584,14 +618,84 @@
       .qasm-status[data-state="invalid"] {
         color: var(--danger);
       }
+      .sample-programs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 18px;
+      }
+      .sample-button {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 8px 12px;
+        border: 1px solid var(--line);
+        background: #050c0b;
+        color: var(--ivory);
+        cursor: pointer;
+        font: 500 14px/1.2 var(--sans);
+      }
+      .sample-button[aria-pressed="true"] {
+        border-color: var(--gold);
+        color: var(--gold-2);
+        background: rgba(212, 180, 106, 0.09);
+      }
+      .sample-button small {
+        color: var(--muted);
+        font: 12px/1.2 var(--sans);
+      }
+      .input-help,
+      .projection-note {
+        margin-top: 8px !important;
+        font-size: 12px !important;
+      }
+      .qasm-controls .button {
+        margin-top: 12px;
+      }
+      .qasm-controls .runtime-link[hidden] {
+        display: none;
+      }
+      .output-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        min-height: 55px;
+        margin-bottom: 12px;
+      }
+      .output-toolbar strong {
+        display: block;
+        margin-top: 5px;
+        color: var(--ivory);
+        font: 500 14px/1.35 var(--sans);
+      }
+      .copy-button {
+        min-height: 44px;
+        border-color: rgba(112, 201, 193, 0.4);
+        color: var(--cyan);
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .copy-button:disabled {
+        cursor: not-allowed;
+        opacity: 0.45;
+      }
+      .copy-status {
+        display: block;
+        min-height: 24px;
+        margin-top: 10px;
+        color: var(--cyan);
+        font: 12px/1.5 var(--sans);
+      }
       .qasm-output-shell {
         min-width: 0;
         padding: 18px;
         background: #040a09;
       }
       .qasm-output-shell pre {
-        min-height: 440px;
-        max-height: 570px;
+        min-height: 280px;
+        max-height: 440px;
         margin: 0;
         overflow: auto;
         padding: 22px;
@@ -920,6 +1024,13 @@
         }
         .bridge-step:not(:last-child):after {
           display: none;
+        }
+        .guided-run-steps {
+          grid-template-columns: 1fr;
+        }
+        .output-toolbar {
+          align-items: flex-start;
+          flex-direction: column;
         }
         .qasm-map {
           grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1448,50 +1559,87 @@
               review we are asking for.
             </p>
           </div>
+          <ol class="guided-run-steps" aria-label="Three steps through the demo">
+            <li>
+              <span class="step-number">STEP 1</span>
+              <strong>Choose a source</strong>
+              <small>Load a sample or enter Hebrew letters.</small>
+            </li>
+            <li>
+              <span class="step-number">STEP 2</span>
+              <strong>Compile the projection</strong>
+              <small>Profile 0.1 emits OpenQASM 3.0.</small>
+            </li>
+            <li>
+              <span class="step-number">STEP 3</span>
+              <strong>Inspect the result</strong>
+              <small>Copy the source or continue into the runtime.</small>
+            </li>
+          </ol>
           <div class="qasm-lab">
             <div class="qasm-controls">
-              <div class="eyebrow">IvritCode source</div>
-              <h3>Try a program.</h3>
+              <div class="eyebrow">Step 1 / IvritCode source</div>
+              <h3>Begin with a Hebrew word.</h3>
               <p>
-                Use Hebrew letters only. Niqqud and cantillation are stripped;
-                final forms are normalized. Try
-                <span lang="he" dir="rtl">אור</span> or
-                <span lang="he" dir="rtl">שלום</span>.
+                Niqqud and cantillation are removed, and final forms are
+                normalized. Choose a sample or type a short source.
               </p>
-              <label for="qasm-source">Source</label>
+              <div class="sample-programs" role="group" aria-label="Load an example source">
+                <button class="sample-button" type="button" data-qasm-sample="אור" aria-pressed="true">
+                  <span lang="he" dir="rtl">אור</span><small>light</small>
+                </button>
+                <button class="sample-button" type="button" data-qasm-sample="שלום" aria-pressed="false">
+                  <span lang="he" dir="rtl">שלום</span><small>peace</small>
+                </button>
+              </div>
+              <label for="qasm-source">Or enter Hebrew source</label>
               <input
                 id="qasm-source"
                 value="אור"
                 lang="he"
                 dir="rtl"
                 autocomplete="off"
+                aria-describedby="qasm-input-help"
               />
+              <p class="input-help" id="qasm-input-help">
+                The examples are convenient starting points; the compiler accepts Hebrew-letter source.
+              </p>
               <button class="button primary" id="compile-qasm" type="button">
-                Compile to OpenQASM →
+                Compile source
               </button>
-              <span class="qasm-status" id="qasm-status"
-                >PROFILE READY / ivritcode-openqasm-0.1</span
-              >
+              <span class="qasm-status" id="qasm-status" role="status" aria-live="polite" aria-atomic="true">
+                Compiling the sample projection…
+              </span>
+              <p class="projection-note">
+                This step emits OpenQASM source. It does not execute a quantum circuit.
+              </p>
+              <a class="button runtime-link" id="open-runtime" href="console.html" hidden>
+                Open the full QEC runtime
+              </a>
               <div class="hero-actions">
-                <a
-                  class="button"
-                  href="specifications/ivritcode-openqasm-v0.1.json"
-                  >3.0 profile</a
-                >
-                <a
-                  class="button"
-                  href="specifications/ivritcode-openqasm-v0.2.json"
-                  >3.1 experiment</a
-                >
-                <a
-                  class="button"
-                  href="specifications/schemas/ivritcode-openqasm-v0.1.schema.json"
-                  >Schema</a
-                >
+                <a class="button" href="specifications/ivritcode-openqasm-v0.1.json">
+                  OpenQASM 3.0 profile
+                </a>
+                <a class="button" href="specifications/ivritcode-openqasm-v0.2.json">
+                  3.1 experiment
+                </a>
+                <a class="button" href="specifications/schemas/ivritcode-openqasm-v0.1.schema.json">
+                  Schema
+                </a>
               </div>
             </div>
             <div class="qasm-output-shell">
-              <pre id="qasm-output" aria-live="polite"></pre>
+              <div class="output-toolbar">
+                <div>
+                  <div class="eyebrow">Step 3 / inspect projection</div>
+                  <strong>Generated OpenQASM source</strong>
+                </div>
+                <button class="button copy-button" id="copy-qasm" type="button" disabled>
+                  Copy output
+                </button>
+              </div>
+              <pre id="qasm-output" aria-label="Generated OpenQASM source" aria-live="polite"></pre>
+              <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
             </div>
           </div>
           <ul
@@ -1904,6 +2052,10 @@
       const qasmOutput = document.querySelector("#qasm-output");
       const qasmStatus = document.querySelector("#qasm-status");
       const compileButton = document.querySelector("#compile-qasm");
+      const copyButton = document.querySelector("#copy-qasm");
+      const copyStatus = document.querySelector("#copy-status");
+      const openRuntime = document.querySelector("#open-runtime");
+      const sampleButtons = [...document.querySelectorAll("[data-qasm-sample]")];
       const qasmMap = document.querySelector("#qasm-map");
 
       IVRIT_OPENQASM_GATES.forEach((gate) => {
@@ -1913,23 +2065,68 @@
         qasmMap.append(item);
       });
 
+      function clearProjection() {
+        qasmOutput.textContent = "";
+        qasmStatus.textContent = "SOURCE CHANGED / COMPILE TO REFRESH THE PROJECTION";
+        qasmStatus.dataset.state = "ready";
+        copyStatus.textContent = "";
+        copyButton.disabled = true;
+        openRuntime.hidden = true;
+      }
+
       function renderQasm() {
+        const source = sourceInput.value.trim();
+        copyStatus.textContent = "";
+
         try {
-          const source = sourceInput.value.trim();
-          qasmOutput.textContent = compileIvritToOpenQasm(source, 3);
+          const projection = compileIvritToOpenQasm(source, 3);
+          qasmOutput.textContent = projection;
           qasmStatus.textContent =
-            "CANONICAL CORPUS EXTERNALLY VALIDATED / broader review requested";
+            "OPENQASM 3.0 PROJECTION GENERATED / NOT EXECUTED";
           qasmStatus.dataset.state = "valid";
+          copyButton.disabled = false;
+
+          const runtimeUrl = new URL("console.html", window.location.href);
+          runtimeUrl.searchParams.set("program", source);
+          runtimeUrl.searchParams.set("seed", "9");
+          openRuntime.href = runtimeUrl.toString();
+          openRuntime.hidden = false;
         } catch (error) {
-          qasmOutput.textContent = "";
-          qasmStatus.textContent =
-            error instanceof Error ? error.message : String(error);
+          const message = error instanceof Error ? error.message : String(error);
+          qasmOutput.textContent = message;
+          qasmStatus.textContent = "SOURCE REJECTED / " + message;
           qasmStatus.dataset.state = "invalid";
+          copyButton.disabled = true;
+          openRuntime.hidden = true;
         }
       }
+
       compileButton.addEventListener("click", renderQasm);
+      sourceInput.addEventListener("input", () => {
+        sampleButtons.forEach((button) => {
+          button.setAttribute("aria-pressed", String(button.dataset.qasmSample === sourceInput.value.trim()));
+        });
+        clearProjection();
+      });
       sourceInput.addEventListener("keydown", (event) => {
         if (event.key === "Enter") renderQasm();
+      });
+      sampleButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          sourceInput.value = button.dataset.qasmSample;
+          sampleButtons.forEach((sample) => {
+            sample.setAttribute("aria-pressed", String(sample === button));
+          });
+          renderQasm();
+        });
+      });
+      copyButton.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(qasmOutput.textContent);
+          copyStatus.textContent = "OpenQASM source copied.";
+        } catch {
+          copyStatus.textContent = "Copy is unavailable here. Select the output and copy it.";
+        }
       });
       renderQasm();
     </script>
