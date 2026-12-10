@@ -12,14 +12,16 @@ The work should reveal and connect the existing capabilities rather than replace
 - The smaller [richardatf-oss/IvritCode](https://github.com/richardatf-oss/IvritCode) repository is a separate, older standalone engine. Do not make it a second source of truth for the linked site.
 - QEC currently pins IvritCode/QEC package tarballs from `canonical-packages-2026.07.20.1`. The current IvritCode compiler source has changes dated October 25, 2026, while its package manifest still reports `@qec/ivrit-compiler@0.1.0`. Before QEC adopts those changes, make an intentional package-version/release decision and update QEC to a released artifact; do not depend on an unversioned branch.
 - Keep the exchange contract and its engine, path-map, and manifestation versions in sync across both sites. The current exchange schema declares engine `1.0.0`, path map `qec-path-map-0.3.0`, and manifestation `qec-manifestation-0.2`.
+- Audit the existing niqqud and cantillation registries before expanding them. Preserve current meanings and profile versions; do not silently give a mark a new machine meaning.
 
 ## Product principles
 
 1. Offer an inviting first step before technical detail.
 2. Keep Hebrew display right-to-left while preserving logical source order for parsing and execution.
-3. Distinguish executable behavior, deterministic symbolic visualization, classical hardware, and any future photonic or quantum research.
-4. Keep project-defined symbolic correspondences clearly identified as conventions.
-5. Preserve direct access to contracts, evidence, and engineering material for technical readers.
+3. Make rendering font-flexible: additional modern, historical, or scribal Hebrew fonts may be used, but font appearance must not determine an operator's meaning.
+4. Distinguish executable behavior, deterministic symbolic visualization, classical hardware, and any future photonic or quantum research.
+5. Keep project-defined symbolic correspondences clearly identified as conventions.
+6. Preserve direct access to contracts, evidence, and engineering material for technical readers.
 
 ## Phased work
 
@@ -30,6 +32,7 @@ The work should reveal and connect the existing capabilities rather than replace
 - Update QEC's package pins only after the corresponding artifacts exist.
 - Keep one canonical example corpus, with expected source, normalized source, trace, output, and provenance.
 - Verify the IvritCode-to-QEC round trip restores source and version metadata without silently changing the program.
+- Define which niqqud and cantillation marks are currently active, reserved, or rejected, and how the same source is preserved across the compiler and exchange boundary.
 
 **Done when:** both sites identify the same engine, path-map, exchange, and manifestation versions, and each shared example produces the same recorded result.
 
@@ -52,9 +55,11 @@ Keep the OpenQASM invitation and detailed review material, but make the general 
 - Provide a guided first program, with a clear view of source, normalization, interpretation, state changes, and output.
 - Add examples for the supported language features and label experimental or unsupported behavior before execution.
 - Add the letter-and-vowel exploration surface: choose a letter, inspect supported combinations, and explain when a proposed combination is not used by the current profile.
-- Preserve exact Unicode/source information so vowel marks and final forms remain inspectable rather than silently discarded.
+- Treat cantillation marks as a possible modifier layer for explicit structure or control flow. Give each supported mark a versioned, deterministic definition, and show how it changes parsing and execution. Start from marks already listed in the project specifications; expand only through a reviewed profile change.
+- Preserve both the exact Unicode source and the normalized executable form. If a mark or combination is unsupported, explain that clearly instead of silently dropping it.
+- Use additional Hebrew typefaces when helpful for legibility or historical display. Keep parsing independent of the selected font; any genuinely new operator needs a defined Unicode encoding, normalization rule, and grammar entry, not just a different glyph in a font.
 
-**Done when:** a new learner can run a supported example, see what each step did, and tell which features are active, experimental, or reserved.
+**Done when:** a new learner can run a supported example, see what each step did, and tell which features are active, experimental, or reserved; the same source remains interpretable across supported fonts.
 
 ### Phase 3 — Guide the QEC runtime
 
