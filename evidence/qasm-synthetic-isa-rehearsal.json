@@ -1,0 +1,3287 @@
+{
+  "schema": "qec-synthetic-isa-rehearsal-0.1",
+  "evidenceClass": "offline-synthetic-target-transpilation",
+  "hardwareExecution": false,
+  "status": "PASS",
+  "target": {
+    "name": "synthetic-three-qubit-chain",
+    "basisGates": ["rz", "sx", "x", "cx"],
+    "directedEdges": [
+      [0, 1],
+      [1, 0],
+      [1, 2],
+      [2, 1]
+    ],
+    "calibrationData": false,
+    "noiseModel": false,
+    "seed": 17,
+    "optimizationLevel": 1
+  },
+  "validator": {
+    "qiskit": "2.5.0",
+    "qiskit-qasm3-import": "0.6.0",
+    "openqasm3": "1.0.2"
+  },
+  "caseCount": 196,
+  "maxReadoutProbabilityError": 6.661338147750939e-16,
+  "cases": [
+    {
+      "id": "א-zero",
+      "version": "3.0",
+      "qasmSha256": "6035c12fa11061e86cf62d814e0008f913fdb2c08b6d5f065057d097884e61b3",
+      "logicalDepth": 2,
+      "routedDepth": 1,
+      "routedOperations": {
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "א-ones",
+      "version": "3.0",
+      "qasmSha256": "10b3c826dea1bc3048e942519345e1b7785d02d25c45db75dfa2f7e8de304a10",
+      "logicalDepth": 3,
+      "routedDepth": 2,
+      "routedOperations": {
+        "x": 3,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "א-superposition",
+      "version": "3.0",
+      "qasmSha256": "d13858e992522960c043eeeba1c3fdcb24e969ad88a735c98067213c1f9249e2",
+      "logicalDepth": 4,
+      "routedDepth": 4,
+      "routedOperations": {
+        "rz": 6,
+        "sx": 3,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 8.326672684688674e-17,
+      "status": "PASS"
+    },
+    {
+      "id": "א-entangled",
+      "version": "3.0",
+      "qasmSha256": "99ac26239f7cb0a22c535d6e53407da2ed1d576a8a2741fd0f701f3b7c8d7920",
+      "logicalDepth": 5,
+      "routedDepth": 7,
+      "routedOperations": {
+        "cx": 4,
+        "rz": 3,
+        "measure": 3,
+        "x": 1,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ב-zero",
+      "version": "3.0",
+      "qasmSha256": "c4c836baa19cc821eadb56f50025abc4182b9159565d957ad54140ee9e265536",
+      "logicalDepth": 2,
+      "routedDepth": 2,
+      "routedOperations": {
+        "measure": 3,
+        "x": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ב-ones",
+      "version": "3.0",
+      "qasmSha256": "b4a3980e9d6d145e049f3fea10c86d1249739bff9855350d3f34f03c48687b9f",
+      "logicalDepth": 3,
+      "routedDepth": 2,
+      "routedOperations": {
+        "measure": 3,
+        "x": 2
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ב-superposition",
+      "version": "3.0",
+      "qasmSha256": "9e86cbb01211d5cfd291cb3dfb3e804fcb1f3ff0c92fea3f5273bbcf90e6c6e1",
+      "logicalDepth": 4,
+      "routedDepth": 4,
+      "routedOperations": {
+        "rz": 6,
+        "sx": 3,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 2.7755575615628914e-17,
+      "status": "PASS"
+    },
+    {
+      "id": "ב-entangled",
+      "version": "3.0",
+      "qasmSha256": "ae626ead807778cd9e1f749b058817c60bb065e7c079555ae189ff7521fe8494",
+      "logicalDepth": 5,
+      "routedDepth": 8,
+      "routedOperations": {
+        "cx": 4,
+        "rz": 3,
+        "measure": 3,
+        "x": 2,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ג-zero",
+      "version": "3.0",
+      "qasmSha256": "a016f411e145a1bc0fd71537f6af0608215bc14b8d013ecf5c706a170f8c3d7c",
+      "logicalDepth": 2,
+      "routedDepth": 3,
+      "routedOperations": {
+        "measure": 3,
+        "rz": 1,
+        "x": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ג-ones",
+      "version": "3.0",
+      "qasmSha256": "330e206e5bd5d109a48b4fe1d012fc3a1242ac4e2b04382fec68b03a5a96ff39",
+      "logicalDepth": 3,
+      "routedDepth": 2,
+      "routedOperations": {
+        "measure": 3,
+        "x": 2,
+        "rz": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ג-superposition",
+      "version": "3.0",
+      "qasmSha256": "f6ba626d1dce642e91e4bf083bdc6ddf3a848bb15ff2e8917c3398a837b7cfd4",
+      "logicalDepth": 4,
+      "routedDepth": 4,
+      "routedOperations": {
+        "rz": 6,
+        "sx": 3,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 8.326672684688674e-17,
+      "status": "PASS"
+    },
+    {
+      "id": "ג-entangled",
+      "version": "3.0",
+      "qasmSha256": "196963801bb2a5d2ec63b0cbb5eacb70f64b005555b3920db4d6dea9d1e2ecc1",
+      "logicalDepth": 5,
+      "routedDepth": 8,
+      "routedOperations": {
+        "cx": 4,
+        "rz": 3,
+        "measure": 3,
+        "x": 2,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ד-zero",
+      "version": "3.0",
+      "qasmSha256": "93ecb103126ad58898ae449a79477cad8559c82a251a16f83bf29932b1ef38ba",
+      "logicalDepth": 2,
+      "routedDepth": 2,
+      "routedOperations": {
+        "measure": 3,
+        "rz": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ד-ones",
+      "version": "3.0",
+      "qasmSha256": "c7eeb104936c1f06300f6d932907499c915e3ddedaefa7faff0e73a05d65e77e",
+      "logicalDepth": 3,
+      "routedDepth": 3,
+      "routedOperations": {
+        "x": 3,
+        "measure": 3,
+        "rz": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ד-superposition",
+      "version": "3.0",
+      "qasmSha256": "218ae04b5797dd57a03b5818b2aca8bc1466c460cca58951b4f964c457991595",
+      "logicalDepth": 4,
+      "routedDepth": 4,
+      "routedOperations": {
+        "rz": 6,
+        "sx": 3,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 8.326672684688674e-17,
+      "status": "PASS"
+    },
+    {
+      "id": "ד-entangled",
+      "version": "3.0",
+      "qasmSha256": "22fcf919a616d9a25ec5552285294263fec3ec18b669ebee3dd458ef328be533",
+      "logicalDepth": 5,
+      "routedDepth": 7,
+      "routedOperations": {
+        "cx": 4,
+        "rz": 3,
+        "measure": 3,
+        "x": 1,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ה-zero",
+      "version": "3.0",
+      "qasmSha256": "cd2ce3aeb65489b03749b0f05062dfac07af1e1ca2a9a0c88d63f4887634d869",
+      "logicalDepth": 2,
+      "routedDepth": 4,
+      "routedOperations": {
+        "measure": 3,
+        "rz": 2,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ה-ones",
+      "version": "3.0",
+      "qasmSha256": "5f78f00a9e718330849cce691beb05c7be9e8fe50de773bebdb9183e1dbc2429",
+      "logicalDepth": 3,
+      "routedDepth": 4,
+      "routedOperations": {
+        "measure": 3,
+        "x": 2,
+        "rz": 2,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ה-superposition",
+      "version": "3.0",
+      "qasmSha256": "19eec45c477100567f1ec30ea0d9a1d6410bb367448a9033a7577a4bbbc6c5e9",
+      "logicalDepth": 4,
+      "routedDepth": 6,
+      "routedOperations": {
+        "rz": 7,
+        "sx": 4,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 3.3306690738754696e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "ה-entangled",
+      "version": "3.0",
+      "qasmSha256": "48cc293f92a60ef113871e767b897b11c44ab1752d53385995737ffba82e9421",
+      "logicalDepth": 5,
+      "routedDepth": 9,
+      "routedOperations": {
+        "cx": 4,
+        "rz": 4,
+        "measure": 3,
+        "sx": 2,
+        "x": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 1.1102230246251565e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "ו-zero",
+      "version": "3.0",
+      "qasmSha256": "b50e1171ec8aac64d5214a7dafed0435cf8bf6b919437f8711366c39a437610e",
+      "logicalDepth": 2,
+      "routedDepth": 2,
+      "routedOperations": {
+        "measure": 3,
+        "rz": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ו-ones",
+      "version": "3.0",
+      "qasmSha256": "98686027462d0144e394638c53fff2f28634f5c69318a5e9ff64fa01d7909d6e",
+      "logicalDepth": 3,
+      "routedDepth": 3,
+      "routedOperations": {
+        "x": 3,
+        "measure": 3,
+        "rz": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ו-superposition",
+      "version": "3.0",
+      "qasmSha256": "7275a3ccac9f23a952f23bbff4af26f05cb0961d8efb1e60d6bb4f99c8df9313",
+      "logicalDepth": 4,
+      "routedDepth": 4,
+      "routedOperations": {
+        "rz": 6,
+        "sx": 3,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 8.326672684688674e-17,
+      "status": "PASS"
+    },
+    {
+      "id": "ו-entangled",
+      "version": "3.0",
+      "qasmSha256": "69ecfc95b96f5f6da3d11a7ccc6f30a73d05fe340c967ea69988558f5e098abe",
+      "logicalDepth": 5,
+      "routedDepth": 7,
+      "routedOperations": {
+        "cx": 4,
+        "rz": 3,
+        "measure": 3,
+        "x": 1,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ז-zero",
+      "version": "3.0",
+      "qasmSha256": "986906a4cdf62b7b4e7720836c602615ede6c007b421729923fc888850439084",
+      "logicalDepth": 2,
+      "routedDepth": 2,
+      "routedOperations": {
+        "measure": 3,
+        "rz": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ז-ones",
+      "version": "3.0",
+      "qasmSha256": "da855368c8dde89dc3a6fc7e156b79f0cf2c0428e365679544c0f40dc1d6089b",
+      "logicalDepth": 3,
+      "routedDepth": 3,
+      "routedOperations": {
+        "x": 3,
+        "measure": 3,
+        "rz": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ז-superposition",
+      "version": "3.0",
+      "qasmSha256": "3cf82044b997b28e7b45f8c853216f091e72c859ced5d2b8201bebdd3d39c27c",
+      "logicalDepth": 4,
+      "routedDepth": 4,
+      "routedOperations": {
+        "rz": 6,
+        "sx": 3,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 8.326672684688674e-17,
+      "status": "PASS"
+    },
+    {
+      "id": "ז-entangled",
+      "version": "3.0",
+      "qasmSha256": "f551f5f592ffbcacd967a32013b2d0f5a39b703b01b2b7a6b966101bef4f5dce",
+      "logicalDepth": 5,
+      "routedDepth": 6,
+      "routedOperations": {
+        "cx": 4,
+        "measure": 3,
+        "rz": 2,
+        "x": 1,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ח-zero",
+      "version": "3.0",
+      "qasmSha256": "df373489258b275970db3b1e0f97bedaa83a480fe1fb04b08389e6b26948edfc",
+      "logicalDepth": 2,
+      "routedDepth": 2,
+      "routedOperations": {
+        "measure": 3,
+        "rz": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ח-ones",
+      "version": "3.0",
+      "qasmSha256": "0162509015bd8996408acafad98d021d0fe28dc53637fb1ff55c02ab8f5d5d5e",
+      "logicalDepth": 3,
+      "routedDepth": 3,
+      "routedOperations": {
+        "x": 3,
+        "measure": 3,
+        "rz": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ח-superposition",
+      "version": "3.0",
+      "qasmSha256": "97c79c7bd9e1d44a9afb30ca6998328432672edf27d79a004651b9a6adaf10fe",
+      "logicalDepth": 4,
+      "routedDepth": 4,
+      "routedOperations": {
+        "rz": 6,
+        "sx": 3,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 6.938893903907228e-17,
+      "status": "PASS"
+    },
+    {
+      "id": "ח-entangled",
+      "version": "3.0",
+      "qasmSha256": "4317d18819a119ec15e888df9e9122c4419b27dc46e82ffa372eda70c4d6d3fc",
+      "logicalDepth": 5,
+      "routedDepth": 7,
+      "routedOperations": {
+        "cx": 4,
+        "rz": 3,
+        "measure": 3,
+        "x": 1,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 1.1102230246251565e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "ט-zero",
+      "version": "3.0",
+      "qasmSha256": "f92afb6ef9ba762fffb7a517e6497cedbca3006ccd5fb5551b35e0db58bc2c32",
+      "logicalDepth": 2,
+      "routedDepth": 2,
+      "routedOperations": {
+        "measure": 3,
+        "rz": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ט-ones",
+      "version": "3.0",
+      "qasmSha256": "3e115a1acead3d6e36e453450b268d21ca0bbfe05e2d0e4c2567496574f2a1e6",
+      "logicalDepth": 3,
+      "routedDepth": 3,
+      "routedOperations": {
+        "x": 3,
+        "measure": 3,
+        "rz": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ט-superposition",
+      "version": "3.0",
+      "qasmSha256": "5c0b8d6411fd37d805fedb2f0b254e2af7d06b32dd2e2c9b5910edb874e682d7",
+      "logicalDepth": 4,
+      "routedDepth": 4,
+      "routedOperations": {
+        "rz": 6,
+        "sx": 3,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 1.249000902703301e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "ט-entangled",
+      "version": "3.0",
+      "qasmSha256": "aa9cf5510c268be8b3e48146348724c99b91f1d0077709ddec6d8a2e1726a58d",
+      "logicalDepth": 5,
+      "routedDepth": 7,
+      "routedOperations": {
+        "cx": 4,
+        "rz": 3,
+        "measure": 3,
+        "x": 1,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 2.220446049250313e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "י-zero",
+      "version": "3.0",
+      "qasmSha256": "3b836db534bc7e9549f218c034e1a7cf8d0acf72bd71f2a5523ab230ddb88ff2",
+      "logicalDepth": 2,
+      "routedDepth": 2,
+      "routedOperations": {
+        "measure": 3,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "י-ones",
+      "version": "3.0",
+      "qasmSha256": "7a83979beea2c082e217b75359ce19513c842aa0009441bf8f8300abe254d302",
+      "logicalDepth": 3,
+      "routedDepth": 3,
+      "routedOperations": {
+        "x": 3,
+        "measure": 3,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "י-superposition",
+      "version": "3.0",
+      "qasmSha256": "c3b36c794fc4026327b2b84cc8e0574575c4247a5f045628fd9d1b81a478c264",
+      "logicalDepth": 4,
+      "routedDepth": 5,
+      "routedOperations": {
+        "rz": 6,
+        "sx": 4,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 1.1102230246251565e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "י-entangled",
+      "version": "3.0",
+      "qasmSha256": "fe10ef0e4679d09597edae4ed9e144ea9457f7c424fd3d499e292f14e8c08440",
+      "logicalDepth": 5,
+      "routedDepth": 8,
+      "routedOperations": {
+        "cx": 4,
+        "rz": 3,
+        "measure": 3,
+        "sx": 2,
+        "x": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 1.1102230246251565e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "כ-zero",
+      "version": "3.0",
+      "qasmSha256": "56b2fbb6c22db2753f116aea0cf0fcaac9847a7359822058edc55818feb19d3b",
+      "logicalDepth": 2,
+      "routedDepth": 2,
+      "routedOperations": {
+        "measure": 3,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 2.220446049250313e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "כ-ones",
+      "version": "3.0",
+      "qasmSha256": "5db41c6fc12e6024138785d81fc0c67c4756a7b2c57ddc637346d4b4844d2c8d",
+      "logicalDepth": 3,
+      "routedDepth": 4,
+      "routedOperations": {
+        "measure": 3,
+        "x": 2,
+        "rz": 2,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 2.220446049250313e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "כ-superposition",
+      "version": "3.0",
+      "qasmSha256": "a3334458192d542af69e16c26bff22137b501d2aa3523711c109cd347860de72",
+      "logicalDepth": 4,
+      "routedDepth": 5,
+      "routedOperations": {
+        "rz": 6,
+        "sx": 4,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 2.7755575615628914e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "כ-entangled",
+      "version": "3.0",
+      "qasmSha256": "40249891f8bcc0e49d49fe4d6b302c2bbe19f2f5b4928f1f25259175cbb13960",
+      "logicalDepth": 5,
+      "routedDepth": 8,
+      "routedOperations": {
+        "cx": 4,
+        "rz": 3,
+        "measure": 3,
+        "sx": 2,
+        "x": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 5.551115123125783e-17,
+      "status": "PASS"
+    },
+    {
+      "id": "ל-zero",
+      "version": "3.0",
+      "qasmSha256": "1f7d0cb05b1c674aecd8a6d3b8de64950882fedf8b0b7a7dcc6a21846c1b0d3e",
+      "logicalDepth": 2,
+      "routedDepth": 4,
+      "routedOperations": {
+        "measure": 3,
+        "rz": 2,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 2.220446049250313e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "ל-ones",
+      "version": "3.0",
+      "qasmSha256": "8778f62a9cd0f3add0f8f9a80fca4a3a68e32cfb1473fcc6dd6228d8dd341f84",
+      "logicalDepth": 3,
+      "routedDepth": 4,
+      "routedOperations": {
+        "measure": 3,
+        "x": 2,
+        "rz": 2,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 2.220446049250313e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "ל-superposition",
+      "version": "3.0",
+      "qasmSha256": "74c542e379ea0154c1fa48560aa028bcbb429c6ab25334e6567ff78f74c0c1ac",
+      "logicalDepth": 4,
+      "routedDepth": 6,
+      "routedOperations": {
+        "rz": 7,
+        "sx": 4,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 2.220446049250313e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "ל-entangled",
+      "version": "3.0",
+      "qasmSha256": "e0be3ccfa543695f4cda9e6ca54b5f9f6de0e27d4658c7308cc5bb09d6a00f6a",
+      "logicalDepth": 5,
+      "routedDepth": 8,
+      "routedOperations": {
+        "cx": 4,
+        "rz": 3,
+        "measure": 3,
+        "sx": 2,
+        "x": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 1.1102230246251565e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "מ-zero",
+      "version": "3.0",
+      "qasmSha256": "0fd3bd8a332d24bcce47085e56602e4310b4505b510413b24d1bd047954ae49a",
+      "logicalDepth": 2,
+      "routedDepth": 2,
+      "routedOperations": {
+        "measure": 3,
+        "rz": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "מ-ones",
+      "version": "3.0",
+      "qasmSha256": "1074a62cf0e1fad0a10632c8237b6d7323a9fd61e27e6fb70b6a3ce75e219ea7",
+      "logicalDepth": 3,
+      "routedDepth": 3,
+      "routedOperations": {
+        "x": 3,
+        "measure": 3,
+        "rz": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "מ-superposition",
+      "version": "3.0",
+      "qasmSha256": "422258161a86cc6bfc43ae8d540ca38f38017d245f50d1091152de7a19364e61",
+      "logicalDepth": 4,
+      "routedDepth": 4,
+      "routedOperations": {
+        "rz": 6,
+        "sx": 3,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 1.249000902703301e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "מ-entangled",
+      "version": "3.0",
+      "qasmSha256": "b590ecdb1407b60e8ea0bb455f1935e41625720343b583d34c4f1bd4da7c73ee",
+      "logicalDepth": 5,
+      "routedDepth": 7,
+      "routedOperations": {
+        "cx": 4,
+        "rz": 3,
+        "measure": 3,
+        "x": 1,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 1.1102230246251565e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "נ-zero",
+      "version": "3.0",
+      "qasmSha256": "ada47fb90e65a14a43c3021108a3a4cf23968b2d79d7c3be7d73e3325e4b87b2",
+      "logicalDepth": 2,
+      "routedDepth": 2,
+      "routedOperations": {
+        "measure": 3,
+        "rz": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "נ-ones",
+      "version": "3.0",
+      "qasmSha256": "f5e9ce661e6ff73efd577d6e3b19be3aed70c16d0c909c4048f14a60ec976a67",
+      "logicalDepth": 3,
+      "routedDepth": 3,
+      "routedOperations": {
+        "x": 3,
+        "measure": 3,
+        "rz": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "נ-superposition",
+      "version": "3.0",
+      "qasmSha256": "e064d7771b580ce6d472da65f77ecbdee71de9d65e6e28ecd74a3408dc4b3baf",
+      "logicalDepth": 4,
+      "routedDepth": 4,
+      "routedOperations": {
+        "rz": 6,
+        "sx": 3,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 6.938893903907228e-17,
+      "status": "PASS"
+    },
+    {
+      "id": "נ-entangled",
+      "version": "3.0",
+      "qasmSha256": "b094a1f5c60a33d4af7b0f0c8a0dcc6158cfdda1b232e163cac155b0eeaf75b0",
+      "logicalDepth": 5,
+      "routedDepth": 7,
+      "routedOperations": {
+        "cx": 4,
+        "rz": 3,
+        "measure": 3,
+        "x": 1,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 1.1102230246251565e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "ס-zero",
+      "version": "3.0",
+      "qasmSha256": "2d993238ad3a629fd3643c3fca6b358ff7674132b27e7d4138c4e39b86c0a582",
+      "logicalDepth": 2,
+      "routedDepth": 2,
+      "routedOperations": {
+        "measure": 3,
+        "cx": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ס-ones",
+      "version": "3.0",
+      "qasmSha256": "0017e3ee0e411d10f2dc5f35d3eb4f3c15647234f3fb6b63ccd77f2f7e7bd4b8",
+      "logicalDepth": 3,
+      "routedDepth": 3,
+      "routedOperations": {
+        "x": 3,
+        "measure": 3,
+        "cx": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ס-superposition",
+      "version": "3.0",
+      "qasmSha256": "f60147e30f73d536268f3d31ef4eb3458467acf4c01b8bc3643b052d6d1eb92d",
+      "logicalDepth": 4,
+      "routedDepth": 8,
+      "routedOperations": {
+        "rz": 6,
+        "cx": 4,
+        "sx": 3,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 8.326672684688674e-17,
+      "status": "PASS"
+    },
+    {
+      "id": "ס-entangled",
+      "version": "3.0",
+      "qasmSha256": "db7ae444216ca5657b9470bf56afe7393c7915f856d43eb323c9417f719be882",
+      "logicalDepth": 5,
+      "routedDepth": 8,
+      "routedOperations": {
+        "cx": 5,
+        "rz": 3,
+        "measure": 3,
+        "x": 1,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ע-zero",
+      "version": "3.0",
+      "qasmSha256": "5cfae86e67b7189f946370fe092ba4ff7dbeb816225d098c445f444e0a07e792",
+      "logicalDepth": 2,
+      "routedDepth": 4,
+      "routedOperations": {
+        "measure": 3,
+        "rz": 2,
+        "cx": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ע-ones",
+      "version": "3.0",
+      "qasmSha256": "7916762453eeb9bdae399b053b9b33901c242da542b44eae63211f0b724adbb1",
+      "logicalDepth": 3,
+      "routedDepth": 5,
+      "routedOperations": {
+        "x": 3,
+        "measure": 3,
+        "rz": 2,
+        "cx": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ע-superposition",
+      "version": "3.0",
+      "qasmSha256": "d36eead9f659b558e707130aaa4364d5def02b90ffeb597c0f3d2ba790118595",
+      "logicalDepth": 4,
+      "routedDepth": 10,
+      "routedOperations": {
+        "rz": 8,
+        "cx": 4,
+        "sx": 3,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 1.1102230246251565e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "ע-entangled",
+      "version": "3.0",
+      "qasmSha256": "8e8a6b2464a39557e8ee7dc1ea928029003ff28d15bcbe8e2fa60d91451bd419",
+      "logicalDepth": 5,
+      "routedDepth": 9,
+      "routedOperations": {
+        "cx": 5,
+        "rz": 5,
+        "measure": 3,
+        "x": 1,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "פ-zero",
+      "version": "3.0",
+      "qasmSha256": "3d626d0c28a7a4c008b37365e600f0cefcf8f13bbbfde956aaf532861f67a2c8",
+      "logicalDepth": 2,
+      "routedDepth": 8,
+      "routedOperations": {
+        "rz": 4,
+        "measure": 3,
+        "sx": 2,
+        "cx": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 2.220446049250313e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "פ-ones",
+      "version": "3.0",
+      "qasmSha256": "f006d43fdf9f04381d6cebe85f52f520b06aee452d330f54aa09c0ed684d63d7",
+      "logicalDepth": 3,
+      "routedDepth": 8,
+      "routedOperations": {
+        "rz": 4,
+        "measure": 3,
+        "x": 2,
+        "sx": 2,
+        "cx": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 2.4651903288156613e-32,
+      "status": "PASS"
+    },
+    {
+      "id": "פ-superposition",
+      "version": "3.0",
+      "qasmSha256": "346cc6726c67ee3d29959dd4003e13ece09e97dbf2efff122bc3144c555c18a5",
+      "logicalDepth": 4,
+      "routedDepth": 14,
+      "routedOperations": {
+        "rz": 10,
+        "sx": 5,
+        "cx": 4,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 1.1102230246251565e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "פ-entangled",
+      "version": "3.0",
+      "qasmSha256": "c103adc0d45e86f3ce0984985e8a0312740ac3819aab5f93c3bddc952da0fb17",
+      "logicalDepth": 5,
+      "routedDepth": 12,
+      "routedOperations": {
+        "rz": 7,
+        "cx": 5,
+        "sx": 3,
+        "measure": 3,
+        "x": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 1.1102230246251565e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "צ-zero",
+      "version": "3.0",
+      "qasmSha256": "7b66f2c82448df1ac754268a7a2fa2b17d3db865017ddea6ed151a76ce26e6a3",
+      "logicalDepth": 2,
+      "routedDepth": 6,
+      "routedOperations": {
+        "rz": 3,
+        "measure": 3,
+        "cx": 2
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "צ-ones",
+      "version": "3.0",
+      "qasmSha256": "f6f8f1c1acbf70e4e724afe39f88172d792e2e7e527b65d408a0fe5c035b1314",
+      "logicalDepth": 3,
+      "routedDepth": 7,
+      "routedOperations": {
+        "x": 3,
+        "rz": 3,
+        "measure": 3,
+        "cx": 2
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "צ-superposition",
+      "version": "3.0",
+      "qasmSha256": "6ce85e2b764eb277ef21e891fb6b93071d92a7775cbbf792c5a063856c54c850",
+      "logicalDepth": 4,
+      "routedDepth": 11,
+      "routedOperations": {
+        "rz": 8,
+        "cx": 5,
+        "sx": 3,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 4.163336342344337e-17,
+      "status": "PASS"
+    },
+    {
+      "id": "צ-entangled",
+      "version": "3.0",
+      "qasmSha256": "0574a4a432817a861dca221a462008b1a86a66b13436b525398e2448bf5be274",
+      "logicalDepth": 5,
+      "routedDepth": 11,
+      "routedOperations": {
+        "cx": 6,
+        "rz": 5,
+        "measure": 3,
+        "x": 1,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 1.1102230246251565e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "ק-zero",
+      "version": "3.0",
+      "qasmSha256": "c149c1c6967a53dbc5748230bb9eeea3f031cd8acf173d54c5f2a79635fc3ae5",
+      "logicalDepth": 2,
+      "routedDepth": 10,
+      "routedOperations": {
+        "rz": 5,
+        "measure": 3,
+        "sx": 2,
+        "cx": 2
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 2.220446049250313e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "ק-ones",
+      "version": "3.0",
+      "qasmSha256": "2e5ac601d8e293b97e2d5f9c1b6b4c350fde7bc24ddd544d38ce8466d99b6a30",
+      "logicalDepth": 3,
+      "routedDepth": 10,
+      "routedOperations": {
+        "rz": 5,
+        "measure": 3,
+        "x": 2,
+        "sx": 2,
+        "cx": 2
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 4.440892098500626e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "ק-superposition",
+      "version": "3.0",
+      "qasmSha256": "d455d93c185d2a3468d5b049c4288d137c79360025e233f75291ca99b5dd58e0",
+      "logicalDepth": 4,
+      "routedDepth": 16,
+      "routedOperations": {
+        "rz": 11,
+        "sx": 5,
+        "cx": 5,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 1.249000902703301e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "ק-entangled",
+      "version": "3.0",
+      "qasmSha256": "dd9521e57aaa1f4f3af50e2efdeeab7103dcf430fca9bb9d11a384fba42e575c",
+      "logicalDepth": 5,
+      "routedDepth": 14,
+      "routedOperations": {
+        "rz": 8,
+        "cx": 6,
+        "sx": 3,
+        "measure": 3,
+        "x": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 1.1102230246251565e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "ר-zero",
+      "version": "3.0",
+      "qasmSha256": "72f6a46256e28c7eb3b29bd0a4b045c0094d5712ba6e5369cfb03026f8b9c8ee",
+      "logicalDepth": 2,
+      "routedDepth": 11,
+      "routedOperations": {
+        "rz": 4,
+        "sx": 4,
+        "measure": 3,
+        "cx": 2
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ר-ones",
+      "version": "3.0",
+      "qasmSha256": "7944979a0b237d3aac394096b008351660f97ad87c0b165d2fa10d6745fe0640",
+      "logicalDepth": 3,
+      "routedDepth": 10,
+      "routedOperations": {
+        "sx": 4,
+        "rz": 3,
+        "measure": 3,
+        "x": 2,
+        "cx": 2
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 6.661338147750939e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "ר-superposition",
+      "version": "3.0",
+      "qasmSha256": "8e2686cd1ad92a8d3f010c8f36cf6082c7f3713734356452ae2a054a96ac23fe",
+      "logicalDepth": 4,
+      "routedDepth": 17,
+      "routedOperations": {
+        "rz": 10,
+        "sx": 7,
+        "cx": 5,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 2.7755575615628914e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "ר-entangled",
+      "version": "3.0",
+      "qasmSha256": "2c932b7ea9bd4b44c9d2f23395952b4e6cca89adc5ff62aa5070e39ea7efc039",
+      "logicalDepth": 5,
+      "routedDepth": 15,
+      "routedOperations": {
+        "rz": 7,
+        "cx": 6,
+        "sx": 5,
+        "measure": 3,
+        "x": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 2.220446049250313e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "ש-zero",
+      "version": "3.0",
+      "qasmSha256": "5bc54a97fdc716b4ba31c50d2b772130bedcfc8f07a5a384e6addd43e52ab3b0",
+      "logicalDepth": 2,
+      "routedDepth": 4,
+      "routedOperations": {
+        "cx": 3,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ש-ones",
+      "version": "3.0",
+      "qasmSha256": "4477332d48ec0d3068881c838df4c92c43444660e29b079a7df39db99b5ac62e",
+      "logicalDepth": 3,
+      "routedDepth": 5,
+      "routedOperations": {
+        "x": 3,
+        "cx": 3,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ש-superposition",
+      "version": "3.0",
+      "qasmSha256": "a08b66a036a5b8606e5d036c686d155c968e6f79603f73b67cb528d7eea07730",
+      "logicalDepth": 4,
+      "routedDepth": 10,
+      "routedOperations": {
+        "rz": 6,
+        "cx": 6,
+        "sx": 3,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 8.326672684688674e-17,
+      "status": "PASS"
+    },
+    {
+      "id": "ש-entangled",
+      "version": "3.0",
+      "qasmSha256": "0a67579fad33d93ef9d40f3c999ebf21503ccc263512e37ced6bb6ac6741a1ac",
+      "logicalDepth": 5,
+      "routedDepth": 10,
+      "routedOperations": {
+        "cx": 7,
+        "rz": 3,
+        "measure": 3,
+        "x": 1,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ת-zero",
+      "version": "3.0",
+      "qasmSha256": "79b6297327d440ee323b30cf0f43ae63fe67972a4cbf4da9776b9345951d4e0e",
+      "logicalDepth": 2,
+      "routedDepth": 23,
+      "routedOperations": {
+        "cx": 12,
+        "rz": 10,
+        "measure": 3,
+        "sx": 2
+      },
+      "classicalBitToPhysicalQubit": [1, 2, 0],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 2.220446049250313e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "ת-ones",
+      "version": "3.0",
+      "qasmSha256": "86d0f776c9dbd6b7b3a1543ee8f83faae7cb173449f19252d85a012a9f8e2165",
+      "logicalDepth": 3,
+      "routedDepth": 23,
+      "routedOperations": {
+        "cx": 12,
+        "rz": 10,
+        "measure": 3,
+        "sx": 2,
+        "x": 2
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 2.220446049250313e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "ת-superposition",
+      "version": "3.0",
+      "qasmSha256": "b821d4eae0e47b6dbdeccb01f5415a3460e8dd7cca9fa87ae707b4dece2ef81f",
+      "logicalDepth": 4,
+      "routedDepth": 20,
+      "routedOperations": {
+        "rz": 12,
+        "cx": 9,
+        "sx": 4,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 8.326672684688674e-17,
+      "status": "PASS"
+    },
+    {
+      "id": "ת-entangled",
+      "version": "3.0",
+      "qasmSha256": "3243cb8eba432e1df80dc318ea3f79342e5d726cf31907db666c8014bb689820",
+      "logicalDepth": 5,
+      "routedDepth": 27,
+      "routedOperations": {
+        "rz": 13,
+        "cx": 13,
+        "sx": 3,
+        "measure": 3,
+        "x": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 2, 0],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 2.7755575615628914e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "source-אור",
+      "version": "3.0",
+      "qasmSha256": "fcc52ebb2e9d4d12f796e9189d675154a71339b5065cb4ba87559837589af17f",
+      "logicalDepth": 3,
+      "routedDepth": 15,
+      "routedOperations": {
+        "rz": 5,
+        "cx": 5,
+        "sx": 4,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 3.0814879110195774e-33,
+      "status": "PASS"
+    },
+    {
+      "id": "source-שלום",
+      "version": "3.0",
+      "qasmSha256": "32e36b939b869a286b57572266910eaf294bed0a1395429dc6b2f4c348a672af",
+      "logicalDepth": 3,
+      "routedDepth": 7,
+      "routedOperations": {
+        "rz": 4,
+        "cx": 3,
+        "measure": 3,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 2.220446049250313e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "source-בראשית",
+      "version": "3.0",
+      "qasmSha256": "f4569972bb5afa963c863b21a43ebea8da1eb20ddde22e37e24532f4800102d2",
+      "logicalDepth": 5,
+      "routedDepth": 33,
+      "routedOperations": {
+        "rz": 14,
+        "cx": 14,
+        "sx": 6,
+        "measure": 3,
+        "x": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 2.220446049250313e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "source-אמת",
+      "version": "3.0",
+      "qasmSha256": "7f2f52e64b77de6a4b308de18423c3f5dfd9a6f85310b570390c86afa709898f",
+      "logicalDepth": 3,
+      "routedDepth": 20,
+      "routedOperations": {
+        "rz": 10,
+        "cx": 9,
+        "measure": 3,
+        "sx": 2
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 1.540743955509789e-32,
+      "status": "PASS"
+    },
+    {
+      "id": "source-אחד",
+      "version": "3.0",
+      "qasmSha256": "96f07b64c88440ac51e6280de83d578e45c9b345f983cb06e2fad229dd5a7bc6",
+      "logicalDepth": 2,
+      "routedDepth": 2,
+      "routedOperations": {
+        "measure": 3,
+        "rz": 2
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "source-חיים",
+      "version": "3.0",
+      "qasmSha256": "c81b21852bb0ddcc12ddf392173fcd81c480f8c75dcdc8483dac0df862b22733",
+      "logicalDepth": 3,
+      "routedDepth": 2,
+      "routedOperations": {
+        "measure": 3,
+        "sx": 2,
+        "rz": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 1.1102230246251565e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "source-דעת",
+      "version": "3.0",
+      "qasmSha256": "3c3c1e6187af753bbb4facd8fa821696fdc4188748e1d68a7e245089e10c1b0d",
+      "logicalDepth": 3,
+      "routedDepth": 22,
+      "routedOperations": {
+        "rz": 13,
+        "cx": 10,
+        "measure": 3,
+        "sx": 2
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "source-מלכות",
+      "version": "3.0",
+      "qasmSha256": "806b77d668bda337736d724c989dcbd213ad707e12d4fe4008ba2cf326f00a22",
+      "logicalDepth": 4,
+      "routedDepth": 23,
+      "routedOperations": {
+        "rz": 12,
+        "cx": 12,
+        "sx": 4,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 2.220446049250313e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "source-האאס",
+      "version": "3.0",
+      "qasmSha256": "db85e59f42fe5e1edc791ff79ef933331f19a8d007fa8ece9bc842376a7b2db4",
+      "logicalDepth": 3,
+      "routedDepth": 5,
+      "routedOperations": {
+        "measure": 3,
+        "rz": 2,
+        "sx": 1,
+        "cx": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "source-אבגדהוזחטיכלמנסעפצקרשת",
+      "version": "3.0",
+      "qasmSha256": "bb3ff6a32ba0a6d52c1e40f5fef813d8a8804741997622b0d189fa25f8d3add2",
+      "logicalDepth": 14,
+      "routedDepth": 65,
+      "routedOperations": {
+        "rz": 34,
+        "cx": 31,
+        "sx": 14,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 1.942890293094024e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "א-zero",
+      "version": "3.1",
+      "qasmSha256": "ad9d1381e4a1910e58a8cc79bed494388ecfdca18ea2835f6e5ed54f39b6d220",
+      "logicalDepth": 2,
+      "routedDepth": 1,
+      "routedOperations": {
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "א-ones",
+      "version": "3.1",
+      "qasmSha256": "cd879add76581693c506df914fe839acd5863cf25f72b789bf5e79b37be61855",
+      "logicalDepth": 3,
+      "routedDepth": 2,
+      "routedOperations": {
+        "x": 3,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "א-superposition",
+      "version": "3.1",
+      "qasmSha256": "3e86ce8c954427ef51c99b13c6c2fc23ef40794a2d5ef9f1607f84f994598718",
+      "logicalDepth": 4,
+      "routedDepth": 4,
+      "routedOperations": {
+        "rz": 6,
+        "sx": 3,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 8.326672684688674e-17,
+      "status": "PASS"
+    },
+    {
+      "id": "א-entangled",
+      "version": "3.1",
+      "qasmSha256": "0b23407b4d37b2e84c6136da63cffc55c78468b449ae05f63342b094bf13439e",
+      "logicalDepth": 5,
+      "routedDepth": 7,
+      "routedOperations": {
+        "cx": 4,
+        "rz": 3,
+        "measure": 3,
+        "x": 1,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ב-zero",
+      "version": "3.1",
+      "qasmSha256": "4e711b4aa26241be7a036dd54ad720c18e8be9d60a8361682fa369ac451f7e77",
+      "logicalDepth": 2,
+      "routedDepth": 2,
+      "routedOperations": {
+        "measure": 3,
+        "x": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ב-ones",
+      "version": "3.1",
+      "qasmSha256": "a975c6961253f124370fd16a13493813321a8c50f1e280a04cc385e58a98f1a1",
+      "logicalDepth": 3,
+      "routedDepth": 2,
+      "routedOperations": {
+        "measure": 3,
+        "x": 2
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ב-superposition",
+      "version": "3.1",
+      "qasmSha256": "e4ab3f77f26d1361a397279cbac7d497a6dbde5795b647b0e19e8fda77e2f44c",
+      "logicalDepth": 4,
+      "routedDepth": 4,
+      "routedOperations": {
+        "rz": 6,
+        "sx": 3,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 2.7755575615628914e-17,
+      "status": "PASS"
+    },
+    {
+      "id": "ב-entangled",
+      "version": "3.1",
+      "qasmSha256": "45611c0cc5fcba5ce3f694217ee9598ad8a6a5461d81ea261de031222e5bd997",
+      "logicalDepth": 5,
+      "routedDepth": 8,
+      "routedOperations": {
+        "cx": 4,
+        "rz": 3,
+        "measure": 3,
+        "x": 2,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ג-zero",
+      "version": "3.1",
+      "qasmSha256": "e15f02c34975241240311c45c1f363aa9c78f32e71dd7645c5b8eb452b1701f6",
+      "logicalDepth": 2,
+      "routedDepth": 3,
+      "routedOperations": {
+        "measure": 3,
+        "rz": 1,
+        "x": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ג-ones",
+      "version": "3.1",
+      "qasmSha256": "244aac09b1131a58e7218ad00fc43b5e4007ebb6921e22207b0a0c7c124c0fc1",
+      "logicalDepth": 3,
+      "routedDepth": 2,
+      "routedOperations": {
+        "measure": 3,
+        "x": 2,
+        "rz": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ג-superposition",
+      "version": "3.1",
+      "qasmSha256": "7987741bd617254742fe9c54120e24185763024cc0764374a9d5da84f6ac5887",
+      "logicalDepth": 4,
+      "routedDepth": 4,
+      "routedOperations": {
+        "rz": 6,
+        "sx": 3,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 8.326672684688674e-17,
+      "status": "PASS"
+    },
+    {
+      "id": "ג-entangled",
+      "version": "3.1",
+      "qasmSha256": "00f296bcfa2c5f669005ecf3837a6f0a2dbc23e40c131bfd40cfa66dd3861574",
+      "logicalDepth": 5,
+      "routedDepth": 8,
+      "routedOperations": {
+        "cx": 4,
+        "rz": 3,
+        "measure": 3,
+        "x": 2,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ד-zero",
+      "version": "3.1",
+      "qasmSha256": "318012dd9100a46a527d13f825e921685a6ffd5c60489c65f3c3df6e1f9bacd4",
+      "logicalDepth": 2,
+      "routedDepth": 2,
+      "routedOperations": {
+        "measure": 3,
+        "rz": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ד-ones",
+      "version": "3.1",
+      "qasmSha256": "3a0e624644e49d5847cb227961687a761841be83775bbe50c206e4c909ba1b80",
+      "logicalDepth": 3,
+      "routedDepth": 3,
+      "routedOperations": {
+        "x": 3,
+        "measure": 3,
+        "rz": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ד-superposition",
+      "version": "3.1",
+      "qasmSha256": "76d87481e38c4a6eba099e3d9943cd9233cde43a392d3349601554ac737be5ed",
+      "logicalDepth": 4,
+      "routedDepth": 4,
+      "routedOperations": {
+        "rz": 6,
+        "sx": 3,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 8.326672684688674e-17,
+      "status": "PASS"
+    },
+    {
+      "id": "ד-entangled",
+      "version": "3.1",
+      "qasmSha256": "a031c531e7f95fc134860d539ce3c509588bb62e9db3b0d63283405a9ea00932",
+      "logicalDepth": 5,
+      "routedDepth": 7,
+      "routedOperations": {
+        "cx": 4,
+        "rz": 3,
+        "measure": 3,
+        "x": 1,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ה-zero",
+      "version": "3.1",
+      "qasmSha256": "edcab4613c18746ec58df8fb90fd32044762e80a29e31d4d79f2c916f8107bf6",
+      "logicalDepth": 2,
+      "routedDepth": 4,
+      "routedOperations": {
+        "measure": 3,
+        "rz": 2,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ה-ones",
+      "version": "3.1",
+      "qasmSha256": "d5a28c10c17d64f9dbd036606358fafbfd01dfe8d889c5b6d90925a6c089f76a",
+      "logicalDepth": 3,
+      "routedDepth": 4,
+      "routedOperations": {
+        "measure": 3,
+        "x": 2,
+        "rz": 2,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ה-superposition",
+      "version": "3.1",
+      "qasmSha256": "18e5ce46c5165fa94daee4943b1ff8064d6d49c842d7e7d0d2d4272dd79e7a82",
+      "logicalDepth": 4,
+      "routedDepth": 6,
+      "routedOperations": {
+        "rz": 7,
+        "sx": 4,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 3.3306690738754696e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "ה-entangled",
+      "version": "3.1",
+      "qasmSha256": "52d10152f9856d96cdc42cb5960e0d76a4f1ac359d211880329b648c1bccc006",
+      "logicalDepth": 5,
+      "routedDepth": 9,
+      "routedOperations": {
+        "cx": 4,
+        "rz": 4,
+        "measure": 3,
+        "sx": 2,
+        "x": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 1.1102230246251565e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "ו-zero",
+      "version": "3.1",
+      "qasmSha256": "ae99f835498d9da55283c1a1b27cc3f1a1aa5d7b17612c65d564b49a748b77d8",
+      "logicalDepth": 2,
+      "routedDepth": 2,
+      "routedOperations": {
+        "measure": 3,
+        "rz": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ו-ones",
+      "version": "3.1",
+      "qasmSha256": "51f1a4e36b5dcf9174d0a7ce1371be03a7233e405fe2e729e9d8d0fb67f806a2",
+      "logicalDepth": 3,
+      "routedDepth": 3,
+      "routedOperations": {
+        "x": 3,
+        "measure": 3,
+        "rz": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ו-superposition",
+      "version": "3.1",
+      "qasmSha256": "e71305b6f1b52b1705d780193610ae31dac44ea608895fdb5043c4e0c560d363",
+      "logicalDepth": 4,
+      "routedDepth": 4,
+      "routedOperations": {
+        "rz": 6,
+        "sx": 3,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 8.326672684688674e-17,
+      "status": "PASS"
+    },
+    {
+      "id": "ו-entangled",
+      "version": "3.1",
+      "qasmSha256": "d47eb51c8b5ae85087568c2f4a828f0a777011b2591b02914971ba52f4795478",
+      "logicalDepth": 5,
+      "routedDepth": 7,
+      "routedOperations": {
+        "cx": 4,
+        "rz": 3,
+        "measure": 3,
+        "x": 1,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ז-zero",
+      "version": "3.1",
+      "qasmSha256": "b4948ab965a1a878d8ff1ea257407aa7e597de0bfae8191be22d4ef963fb9f7a",
+      "logicalDepth": 2,
+      "routedDepth": 2,
+      "routedOperations": {
+        "measure": 3,
+        "rz": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ז-ones",
+      "version": "3.1",
+      "qasmSha256": "d56e6e74c2c05156b3e274d9d0e17dff80e616a4ef65382d68fba0a77012d061",
+      "logicalDepth": 3,
+      "routedDepth": 3,
+      "routedOperations": {
+        "x": 3,
+        "measure": 3,
+        "rz": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ז-superposition",
+      "version": "3.1",
+      "qasmSha256": "0fb0761240fe4dca2c6247402e5663d209268ccd0bc3f73ef8c4dc9ca32ebb87",
+      "logicalDepth": 4,
+      "routedDepth": 4,
+      "routedOperations": {
+        "rz": 6,
+        "sx": 3,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 8.326672684688674e-17,
+      "status": "PASS"
+    },
+    {
+      "id": "ז-entangled",
+      "version": "3.1",
+      "qasmSha256": "e53274020551a669f0a2e68b280180678e3bc2663ac062ecc740686728f27c51",
+      "logicalDepth": 5,
+      "routedDepth": 6,
+      "routedOperations": {
+        "cx": 4,
+        "measure": 3,
+        "rz": 2,
+        "x": 1,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ח-zero",
+      "version": "3.1",
+      "qasmSha256": "8bc1822785df9dbe6f52f6e24ff5ffa7e92e259602ef771cfe8c9db40946f79c",
+      "logicalDepth": 2,
+      "routedDepth": 2,
+      "routedOperations": {
+        "measure": 3,
+        "rz": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ח-ones",
+      "version": "3.1",
+      "qasmSha256": "3b69c3a8538ba3f08b5d602a5b238da288958c2b12e9e5f78ebbb88451903184",
+      "logicalDepth": 3,
+      "routedDepth": 3,
+      "routedOperations": {
+        "x": 3,
+        "measure": 3,
+        "rz": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ח-superposition",
+      "version": "3.1",
+      "qasmSha256": "43b9d83e2bde868af3af6912e09af45bd7f48e2c25a3f4b0568ed95985a7a08a",
+      "logicalDepth": 4,
+      "routedDepth": 4,
+      "routedOperations": {
+        "rz": 6,
+        "sx": 3,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 6.938893903907228e-17,
+      "status": "PASS"
+    },
+    {
+      "id": "ח-entangled",
+      "version": "3.1",
+      "qasmSha256": "f8b3707ed010d05e0ea6c5a1611f707fe7b136c1a251dd3dd90078015ddfe336",
+      "logicalDepth": 5,
+      "routedDepth": 7,
+      "routedOperations": {
+        "cx": 4,
+        "rz": 3,
+        "measure": 3,
+        "x": 1,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 1.1102230246251565e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "ט-zero",
+      "version": "3.1",
+      "qasmSha256": "be0ab0ef9e87bffd685b63d151e9c150074c71898ff5dce618500b957c1ed7aa",
+      "logicalDepth": 2,
+      "routedDepth": 2,
+      "routedOperations": {
+        "measure": 3,
+        "rz": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ט-ones",
+      "version": "3.1",
+      "qasmSha256": "e9f4b0c9c8bafdf150b6e062b361d4e107e37702ad5b543e7ae47b914df48854",
+      "logicalDepth": 3,
+      "routedDepth": 3,
+      "routedOperations": {
+        "x": 3,
+        "measure": 3,
+        "rz": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ט-superposition",
+      "version": "3.1",
+      "qasmSha256": "f51e313a74bd1fcada4c56dde8c744db3ffc496dcb3bb5dea752594d3f298d63",
+      "logicalDepth": 4,
+      "routedDepth": 4,
+      "routedOperations": {
+        "rz": 6,
+        "sx": 3,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 1.249000902703301e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "ט-entangled",
+      "version": "3.1",
+      "qasmSha256": "bddd6d30ff78a94406e05686bae41d360e688adb41d779aff69b356f99c7600d",
+      "logicalDepth": 5,
+      "routedDepth": 7,
+      "routedOperations": {
+        "cx": 4,
+        "rz": 3,
+        "measure": 3,
+        "x": 1,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 2.220446049250313e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "י-zero",
+      "version": "3.1",
+      "qasmSha256": "d25dd66d62e9b8123ac66edb91e61cd684b39ccbce5fed54ecd6e375a579cead",
+      "logicalDepth": 2,
+      "routedDepth": 2,
+      "routedOperations": {
+        "measure": 3,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "י-ones",
+      "version": "3.1",
+      "qasmSha256": "8648be2efa89375d6c021f39194c2e5a23a928f1c97be0f019b9a23a0fb3a96c",
+      "logicalDepth": 3,
+      "routedDepth": 3,
+      "routedOperations": {
+        "x": 3,
+        "measure": 3,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "י-superposition",
+      "version": "3.1",
+      "qasmSha256": "225e6b34f676deff447ad697771cb3a845cab02871f3fc283cc72470e26a8e7b",
+      "logicalDepth": 4,
+      "routedDepth": 5,
+      "routedOperations": {
+        "rz": 6,
+        "sx": 4,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 1.1102230246251565e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "י-entangled",
+      "version": "3.1",
+      "qasmSha256": "a08eab163906aea9be5add3e18923d7047627770602fb2fb38cdef2698d944d0",
+      "logicalDepth": 5,
+      "routedDepth": 8,
+      "routedOperations": {
+        "cx": 4,
+        "rz": 3,
+        "measure": 3,
+        "sx": 2,
+        "x": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 1.1102230246251565e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "כ-zero",
+      "version": "3.1",
+      "qasmSha256": "61c5ae087245d3d3f6d544195e338042f991dcd1d8eec9777dd690f29174cdc8",
+      "logicalDepth": 2,
+      "routedDepth": 2,
+      "routedOperations": {
+        "measure": 3,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 2.220446049250313e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "כ-ones",
+      "version": "3.1",
+      "qasmSha256": "bcee84bc5f5c30139374b6aee81fc9ae230ba8bfe654fde7f901b6f36da53f92",
+      "logicalDepth": 3,
+      "routedDepth": 4,
+      "routedOperations": {
+        "measure": 3,
+        "x": 2,
+        "rz": 2,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 2.220446049250313e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "כ-superposition",
+      "version": "3.1",
+      "qasmSha256": "5c4bf696d0c7ff4d7480272dc0a4f0cb84c7b44ac97737467580c9c3fb90dbe7",
+      "logicalDepth": 4,
+      "routedDepth": 5,
+      "routedOperations": {
+        "rz": 6,
+        "sx": 4,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 2.7755575615628914e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "כ-entangled",
+      "version": "3.1",
+      "qasmSha256": "acfb30113122ee66f0383519c9cf37f2ee6b74cf0e7588ed8d362aeddf02e63a",
+      "logicalDepth": 5,
+      "routedDepth": 8,
+      "routedOperations": {
+        "cx": 4,
+        "rz": 3,
+        "measure": 3,
+        "sx": 2,
+        "x": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 5.551115123125783e-17,
+      "status": "PASS"
+    },
+    {
+      "id": "ל-zero",
+      "version": "3.1",
+      "qasmSha256": "6de7faf2962d2346200549c868f4496ef69bc165e96d73275f9a12aaab15bd2c",
+      "logicalDepth": 2,
+      "routedDepth": 4,
+      "routedOperations": {
+        "measure": 3,
+        "rz": 2,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 2.220446049250313e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "ל-ones",
+      "version": "3.1",
+      "qasmSha256": "c238d486d63111141590a0b19c7de71b5a1f4290688a6b824f79bb559032e5ba",
+      "logicalDepth": 3,
+      "routedDepth": 4,
+      "routedOperations": {
+        "measure": 3,
+        "x": 2,
+        "rz": 2,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 2.220446049250313e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "ל-superposition",
+      "version": "3.1",
+      "qasmSha256": "e0ccb63296c27d09c5c1c4bc85b64c2ff0af6720d48eb718fc1daa53c00bbb8d",
+      "logicalDepth": 4,
+      "routedDepth": 6,
+      "routedOperations": {
+        "rz": 7,
+        "sx": 4,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 2.220446049250313e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "ל-entangled",
+      "version": "3.1",
+      "qasmSha256": "fdd4e00485a7e408c28ca6260a5d4a3d81d35c60a97cb9db2aa55f478f326baf",
+      "logicalDepth": 5,
+      "routedDepth": 8,
+      "routedOperations": {
+        "cx": 4,
+        "rz": 3,
+        "measure": 3,
+        "sx": 2,
+        "x": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 1.1102230246251565e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "מ-zero",
+      "version": "3.1",
+      "qasmSha256": "3125bf063d77f1d42d8f31642a8946cc242da3c3c25b4c33cb16d27c7f643e59",
+      "logicalDepth": 2,
+      "routedDepth": 2,
+      "routedOperations": {
+        "measure": 3,
+        "rz": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "מ-ones",
+      "version": "3.1",
+      "qasmSha256": "674e8f99849d4ef3410dedad2c971146583083022337ac9465df1dba71323ac7",
+      "logicalDepth": 3,
+      "routedDepth": 3,
+      "routedOperations": {
+        "x": 3,
+        "measure": 3,
+        "rz": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "מ-superposition",
+      "version": "3.1",
+      "qasmSha256": "a940412cf7d8e2790c7ce4d2004e4ae9fbf1e76e1b670a48c251d81cef82dc24",
+      "logicalDepth": 4,
+      "routedDepth": 4,
+      "routedOperations": {
+        "rz": 6,
+        "sx": 3,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 1.249000902703301e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "מ-entangled",
+      "version": "3.1",
+      "qasmSha256": "61c11a638645bd8aee9c44db21618aa741f4adcaaf6812b39315742e3e3402ea",
+      "logicalDepth": 5,
+      "routedDepth": 7,
+      "routedOperations": {
+        "cx": 4,
+        "rz": 3,
+        "measure": 3,
+        "x": 1,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 1.1102230246251565e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "נ-zero",
+      "version": "3.1",
+      "qasmSha256": "fa09889b8db1a0e933ee52262852e6068dbb3ea76e7ac1b82e57d2481250545a",
+      "logicalDepth": 2,
+      "routedDepth": 2,
+      "routedOperations": {
+        "measure": 3,
+        "rz": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "נ-ones",
+      "version": "3.1",
+      "qasmSha256": "2e3b163a691bb9c8c56515f7e9d292efd865b0921ce998cb9a0e24ca73d60eb2",
+      "logicalDepth": 3,
+      "routedDepth": 3,
+      "routedOperations": {
+        "x": 3,
+        "measure": 3,
+        "rz": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "נ-superposition",
+      "version": "3.1",
+      "qasmSha256": "0b026ed525182f18cadfe64055872aca44add86c311a60812cce39b594e8fdc4",
+      "logicalDepth": 4,
+      "routedDepth": 4,
+      "routedOperations": {
+        "rz": 6,
+        "sx": 3,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 6.938893903907228e-17,
+      "status": "PASS"
+    },
+    {
+      "id": "נ-entangled",
+      "version": "3.1",
+      "qasmSha256": "be0fec39d551410cc7a8a8603b967b6e5ca3113d81739412999be7af0596350f",
+      "logicalDepth": 5,
+      "routedDepth": 7,
+      "routedOperations": {
+        "cx": 4,
+        "rz": 3,
+        "measure": 3,
+        "x": 1,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 1.1102230246251565e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "ס-zero",
+      "version": "3.1",
+      "qasmSha256": "e3aa4d4f7a179e222610384cded3680fcc9a262b069f7275d3333d3e67e4d2fa",
+      "logicalDepth": 2,
+      "routedDepth": 2,
+      "routedOperations": {
+        "measure": 3,
+        "cx": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ס-ones",
+      "version": "3.1",
+      "qasmSha256": "9bdb6b8f18c8c90a71fcd86e4e0106593f4d5dbb6aa4b1881c7e4a08af9029b8",
+      "logicalDepth": 3,
+      "routedDepth": 3,
+      "routedOperations": {
+        "x": 3,
+        "measure": 3,
+        "cx": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ס-superposition",
+      "version": "3.1",
+      "qasmSha256": "f894a4ade20dcaaa39e5b8ec87e33635e76989c1969515cb4697fcf9158e4523",
+      "logicalDepth": 4,
+      "routedDepth": 8,
+      "routedOperations": {
+        "rz": 6,
+        "cx": 4,
+        "sx": 3,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 8.326672684688674e-17,
+      "status": "PASS"
+    },
+    {
+      "id": "ס-entangled",
+      "version": "3.1",
+      "qasmSha256": "41793403014543cea8fb088e6dd0b1e07da328ecbc1c84582f2a76d44f632d16",
+      "logicalDepth": 5,
+      "routedDepth": 8,
+      "routedOperations": {
+        "cx": 5,
+        "rz": 3,
+        "measure": 3,
+        "x": 1,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ע-zero",
+      "version": "3.1",
+      "qasmSha256": "15cf61815ab8a74f6b66a63cf47f54713d976d586a6a2efebecac4963ee28ab7",
+      "logicalDepth": 2,
+      "routedDepth": 4,
+      "routedOperations": {
+        "measure": 3,
+        "rz": 2,
+        "cx": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ע-ones",
+      "version": "3.1",
+      "qasmSha256": "5668cd9e20c84ca91ea3431f2adc7bc5e48c163eeffa65df98c6af02a6d63ec8",
+      "logicalDepth": 3,
+      "routedDepth": 5,
+      "routedOperations": {
+        "x": 3,
+        "measure": 3,
+        "rz": 2,
+        "cx": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ע-superposition",
+      "version": "3.1",
+      "qasmSha256": "8926777cecb83962fd36aeb02978e898a66536b84d3ffe65881f606c43e1b646",
+      "logicalDepth": 4,
+      "routedDepth": 10,
+      "routedOperations": {
+        "rz": 8,
+        "cx": 4,
+        "sx": 3,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 1.1102230246251565e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "ע-entangled",
+      "version": "3.1",
+      "qasmSha256": "0f36e49cb8daccb13d68138c25fcfd5a6b9cdae35470b12cfd9f2dbe0ef4f60a",
+      "logicalDepth": 5,
+      "routedDepth": 9,
+      "routedOperations": {
+        "cx": 5,
+        "rz": 5,
+        "measure": 3,
+        "x": 1,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "פ-zero",
+      "version": "3.1",
+      "qasmSha256": "32834794912dead945fc357027df92276a5120a3799b068f99fe10c52e5b8563",
+      "logicalDepth": 2,
+      "routedDepth": 8,
+      "routedOperations": {
+        "rz": 4,
+        "measure": 3,
+        "sx": 2,
+        "cx": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 2.220446049250313e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "פ-ones",
+      "version": "3.1",
+      "qasmSha256": "44ea2f7896754a34526f44be0f43c215ab16a2599eaf960b0e7ccf557df8b054",
+      "logicalDepth": 3,
+      "routedDepth": 8,
+      "routedOperations": {
+        "rz": 4,
+        "measure": 3,
+        "x": 2,
+        "sx": 2,
+        "cx": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 2.4651903288156613e-32,
+      "status": "PASS"
+    },
+    {
+      "id": "פ-superposition",
+      "version": "3.1",
+      "qasmSha256": "4619d2c31192685e5f0a2705d4dc6ee090ab77f40a47312c8a4d61dbf4add895",
+      "logicalDepth": 4,
+      "routedDepth": 14,
+      "routedOperations": {
+        "rz": 10,
+        "sx": 5,
+        "cx": 4,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 1.1102230246251565e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "פ-entangled",
+      "version": "3.1",
+      "qasmSha256": "a7fae688008d99c011945a6e22957bc4b151303aecb838bde0c0aed3eca1834b",
+      "logicalDepth": 5,
+      "routedDepth": 12,
+      "routedOperations": {
+        "rz": 7,
+        "cx": 5,
+        "sx": 3,
+        "measure": 3,
+        "x": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 1.1102230246251565e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "צ-zero",
+      "version": "3.1",
+      "qasmSha256": "42fe6c7e321e16c8569f0731e1d35e20f85e2508a4ed0f1629c85cbe2812bd3f",
+      "logicalDepth": 2,
+      "routedDepth": 6,
+      "routedOperations": {
+        "rz": 3,
+        "measure": 3,
+        "cx": 2
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "צ-ones",
+      "version": "3.1",
+      "qasmSha256": "4efa4215745cba659f2b33dfa9a209c220527f45292dd89680d8980d934eb403",
+      "logicalDepth": 3,
+      "routedDepth": 7,
+      "routedOperations": {
+        "x": 3,
+        "rz": 3,
+        "measure": 3,
+        "cx": 2
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "צ-superposition",
+      "version": "3.1",
+      "qasmSha256": "f5843b1206b262c8f9cc72c3af3928ff669859aa5ee5842580b082258f8be1fc",
+      "logicalDepth": 4,
+      "routedDepth": 11,
+      "routedOperations": {
+        "rz": 8,
+        "cx": 5,
+        "sx": 3,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 4.163336342344337e-17,
+      "status": "PASS"
+    },
+    {
+      "id": "צ-entangled",
+      "version": "3.1",
+      "qasmSha256": "ce7d51b7a6499957d60d4bcefe92e5466058c14c14cee49223d2785ca270d74e",
+      "logicalDepth": 5,
+      "routedDepth": 11,
+      "routedOperations": {
+        "cx": 6,
+        "rz": 5,
+        "measure": 3,
+        "x": 1,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 1.1102230246251565e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "ק-zero",
+      "version": "3.1",
+      "qasmSha256": "15cd7c3e76f1d011c202603c3d303821965eb38674d021b132c69fdae9614a6d",
+      "logicalDepth": 2,
+      "routedDepth": 10,
+      "routedOperations": {
+        "rz": 5,
+        "measure": 3,
+        "sx": 2,
+        "cx": 2
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 2.220446049250313e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "ק-ones",
+      "version": "3.1",
+      "qasmSha256": "fed78573a68eb65f74db25303edd558eaa7ad417c7ed8155c2e35ce9011db314",
+      "logicalDepth": 3,
+      "routedDepth": 10,
+      "routedOperations": {
+        "rz": 5,
+        "measure": 3,
+        "x": 2,
+        "sx": 2,
+        "cx": 2
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 4.440892098500626e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "ק-superposition",
+      "version": "3.1",
+      "qasmSha256": "9cf73a1d8d61ae99277229180947942ba566e14910c05a262c98ddab26182e13",
+      "logicalDepth": 4,
+      "routedDepth": 16,
+      "routedOperations": {
+        "rz": 11,
+        "sx": 5,
+        "cx": 5,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 1.249000902703301e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "ק-entangled",
+      "version": "3.1",
+      "qasmSha256": "1436321e8198392765c71f973c3be2c8d280011e9deaf933988a2c962cfa4dfb",
+      "logicalDepth": 5,
+      "routedDepth": 14,
+      "routedOperations": {
+        "rz": 8,
+        "cx": 6,
+        "sx": 3,
+        "measure": 3,
+        "x": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 1.1102230246251565e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "ר-zero",
+      "version": "3.1",
+      "qasmSha256": "21a6c5f4d2e57f2657201e23af6f5470beba1787919199c249ebc203ff593ecb",
+      "logicalDepth": 2,
+      "routedDepth": 11,
+      "routedOperations": {
+        "rz": 4,
+        "sx": 4,
+        "measure": 3,
+        "cx": 2
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ר-ones",
+      "version": "3.1",
+      "qasmSha256": "d51b1ade17ecc423034a320b6fdd214546a0540e8543dfda84a8b914b12d3c7a",
+      "logicalDepth": 3,
+      "routedDepth": 10,
+      "routedOperations": {
+        "sx": 4,
+        "rz": 3,
+        "measure": 3,
+        "x": 2,
+        "cx": 2
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 6.661338147750939e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "ר-superposition",
+      "version": "3.1",
+      "qasmSha256": "93a6e2e89289760b7ea5584e2de77e5af153a71c25c3164b41e74f707edfec8c",
+      "logicalDepth": 4,
+      "routedDepth": 17,
+      "routedOperations": {
+        "rz": 10,
+        "sx": 7,
+        "cx": 5,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 2.7755575615628914e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "ר-entangled",
+      "version": "3.1",
+      "qasmSha256": "8077ecebf81b4dfdd1fefdfcd507de5f8a4077c2ad1d59c6a4aec453b0dad01c",
+      "logicalDepth": 5,
+      "routedDepth": 15,
+      "routedOperations": {
+        "rz": 7,
+        "cx": 6,
+        "sx": 5,
+        "measure": 3,
+        "x": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 2.220446049250313e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "ש-zero",
+      "version": "3.1",
+      "qasmSha256": "6c628b776ce6310946b3a257864affe8fc785c0037a23f3bb5f7f61a380a541f",
+      "logicalDepth": 2,
+      "routedDepth": 4,
+      "routedOperations": {
+        "cx": 3,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ש-ones",
+      "version": "3.1",
+      "qasmSha256": "65ef72e49d1a6be37d32f05a8ab0a9461daf238c74a3e6fb7740614353e064d1",
+      "logicalDepth": 3,
+      "routedDepth": 5,
+      "routedOperations": {
+        "x": 3,
+        "cx": 3,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ש-superposition",
+      "version": "3.1",
+      "qasmSha256": "d3140ad38e299f63b1211f4a7e4ee544d519580660d21bc81c07472b43f1ad42",
+      "logicalDepth": 4,
+      "routedDepth": 10,
+      "routedOperations": {
+        "rz": 6,
+        "cx": 6,
+        "sx": 3,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 8.326672684688674e-17,
+      "status": "PASS"
+    },
+    {
+      "id": "ש-entangled",
+      "version": "3.1",
+      "qasmSha256": "d2b489350c0be114c49b66a43216b712caa8ebc0a005e90edf29988d0d12e62c",
+      "logicalDepth": 5,
+      "routedDepth": 10,
+      "routedOperations": {
+        "cx": 7,
+        "rz": 3,
+        "measure": 3,
+        "x": 1,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ת-zero",
+      "version": "3.1",
+      "qasmSha256": "c2ebe541dd1cb63cdb89397c41e52c20ed8dd4700e353fdefa73967bfdee81c9",
+      "logicalDepth": 2,
+      "routedDepth": 23,
+      "routedOperations": {
+        "cx": 12,
+        "rz": 10,
+        "measure": 3,
+        "sx": 2
+      },
+      "classicalBitToPhysicalQubit": [1, 2, 0],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 2.220446049250313e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "ת-ones",
+      "version": "3.1",
+      "qasmSha256": "d88112dd2da4dcd68b9394f638378099ee944bfd6b55c4b7c245e6d6875a19fb",
+      "logicalDepth": 3,
+      "routedDepth": 23,
+      "routedOperations": {
+        "cx": 12,
+        "rz": 10,
+        "measure": 3,
+        "sx": 2,
+        "x": 2
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 2.220446049250313e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "ת-superposition",
+      "version": "3.1",
+      "qasmSha256": "4d9eb467e1acb844914bd7dc42716b3e876bf0b83511fd57b4f47289067da16e",
+      "logicalDepth": 4,
+      "routedDepth": 20,
+      "routedOperations": {
+        "rz": 12,
+        "cx": 9,
+        "sx": 4,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 8.326672684688674e-17,
+      "status": "PASS"
+    },
+    {
+      "id": "ת-entangled",
+      "version": "3.1",
+      "qasmSha256": "cacfec3586a5773062dee94a5b12202ac8bf427849d18d14706c179f753b67dd",
+      "logicalDepth": 5,
+      "routedDepth": 27,
+      "routedOperations": {
+        "rz": 13,
+        "cx": 13,
+        "sx": 3,
+        "measure": 3,
+        "x": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 2, 0],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 2.7755575615628914e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "source-אור",
+      "version": "3.1",
+      "qasmSha256": "ad014b256031f60a6ca285076f153d75d3e2f370f61d008d1718c1a88e1e58e7",
+      "logicalDepth": 3,
+      "routedDepth": 15,
+      "routedOperations": {
+        "rz": 5,
+        "cx": 5,
+        "sx": 4,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 3.0814879110195774e-33,
+      "status": "PASS"
+    },
+    {
+      "id": "source-שלום",
+      "version": "3.1",
+      "qasmSha256": "2d30c12278bb90547848786a3daf249881f1b1f0f1a14f5b9debf49a61f51253",
+      "logicalDepth": 3,
+      "routedDepth": 7,
+      "routedOperations": {
+        "rz": 4,
+        "cx": 3,
+        "measure": 3,
+        "sx": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 2.220446049250313e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "source-בראשית",
+      "version": "3.1",
+      "qasmSha256": "912685f0f4a5982da064519eb648f08916d749b9d058527c5b56d83882b837e3",
+      "logicalDepth": 5,
+      "routedDepth": 33,
+      "routedOperations": {
+        "rz": 14,
+        "cx": 14,
+        "sx": 6,
+        "measure": 3,
+        "x": 1
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 2.220446049250313e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "source-אמת",
+      "version": "3.1",
+      "qasmSha256": "be411e05d7436cc78673f5aaac74c7b11d3189f68db6a9045ab88add2e610a19",
+      "logicalDepth": 3,
+      "routedDepth": 20,
+      "routedOperations": {
+        "rz": 10,
+        "cx": 9,
+        "measure": 3,
+        "sx": 2
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 1.540743955509789e-32,
+      "status": "PASS"
+    },
+    {
+      "id": "source-אחד",
+      "version": "3.1",
+      "qasmSha256": "4f1c01be8df0e8999bb501b777d47c30490724eb94f82c7d919203cd99ece277",
+      "logicalDepth": 2,
+      "routedDepth": 2,
+      "routedOperations": {
+        "measure": 3,
+        "rz": 2
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "source-חיים",
+      "version": "3.1",
+      "qasmSha256": "bdf4d259d0882e86a2a63431b8d50a091435f74b235afefdcf1d6792ad53f7bc",
+      "logicalDepth": 3,
+      "routedDepth": 2,
+      "routedOperations": {
+        "measure": 3,
+        "sx": 2,
+        "rz": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 1.1102230246251565e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "source-דעת",
+      "version": "3.1",
+      "qasmSha256": "bce306864c03a44b3cd9edc84ca6115b9d209ddc7c9337b0f0bbc8d2e0900e4b",
+      "logicalDepth": 3,
+      "routedDepth": 22,
+      "routedOperations": {
+        "rz": 13,
+        "cx": 10,
+        "measure": 3,
+        "sx": 2
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "source-מלכות",
+      "version": "3.1",
+      "qasmSha256": "40405ace6aadb7a136c6c7445b89ea14ee85421ce37a6be3be649e42aa3a4dca",
+      "logicalDepth": 4,
+      "routedDepth": 23,
+      "routedOperations": {
+        "rz": 12,
+        "cx": 12,
+        "sx": 4,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 2.220446049250313e-16,
+      "status": "PASS"
+    },
+    {
+      "id": "source-האאס",
+      "version": "3.1",
+      "qasmSha256": "39df5f820b24c1bddd6e82faa8367999bac522e45ba97fe3c89fe17b21e7112e",
+      "logicalDepth": 3,
+      "routedDepth": 5,
+      "routedOperations": {
+        "measure": 3,
+        "rz": 2,
+        "sx": 1,
+        "cx": 1
+      },
+      "classicalBitToPhysicalQubit": [0, 1, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 0.0,
+      "status": "PASS"
+    },
+    {
+      "id": "source-אבגדהוזחטיכלמנסעפצקרשת",
+      "version": "3.1",
+      "qasmSha256": "e0b7c919b188ed08fac0c9ec1dad83e455f63642276938d7da0e9e537ae5cbf1",
+      "logicalDepth": 14,
+      "routedDepth": 65,
+      "routedOperations": {
+        "rz": 34,
+        "cx": 31,
+        "sx": 14,
+        "measure": 3
+      },
+      "classicalBitToPhysicalQubit": [1, 0, 2],
+      "stateEquivalentUpToGlobalPhase": true,
+      "maxReadoutProbabilityError": 1.942890293094024e-16,
+      "status": "PASS"
+    }
+  ]
+}
