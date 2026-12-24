@@ -45,6 +45,7 @@ export default defineConfig({
         wave: "wave.html",
         machine: "machine.html",
         bench: "bench.html",
+        torus: "ivrit-torus.html",
       },
     },
   },

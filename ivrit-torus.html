@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="An independent classical photonic loop simulation with a versioned Hebrew control profile."
+    />
+    <title>Ivrit Torus | Quantum Etz Chaim</title>
+    <link rel="stylesheet" href="./css/ivrit-torus.css" />
+  </head>
+  <body>
+    <header>
+      <a href="./index.html" class="brand">QUANTUM ETZ CHAIM</a
+      ><span>EXPERIMENTAL PHOTONIC LAB · 0.1</span>
+    </header>
+    <main>
+      <section class="intro">
+        <div class="eyebrow">IVRITCODE × PHOTONICS</div>
+        <h1>Ivrit Torus <span lang="he" dir="rtl">עברית</span></h1>
+        <p>
+          Write Hebrew control sequences. Route light pulses through coupled
+          loops, change their phase, and watch interference emerge one time-bin
+          at a time.
+        </p>
+        <div class="notice">
+          <strong>Classical optical field simulation.</strong> The Hebrew
+          mapping is an experimental engineering convention, separate from
+          IvritCode's canonical VM and QEC's OpenQASM profiles. No quantum
+          hardware or physical laser is connected.
+        </div>
+      </section>
+      <div class="workspace">
+        <section class="panel controls">
+          <h2>01 · Control sequence</h2>
+          <label for="program">Hebrew program · right to left</label
+          ><textarea
+            id="program"
+            rows="2"
+            lang="he"
+            dir="rtl"
+            maxlength="1024"
+          ></textarea>
+          <div class="presets">
+            <button data-preset="zero">Interference 0°</button
+            ><button data-preset="pi">Interference 180°</button
+            ><button data-preset="delay">Unequal loops</button
+            ><button data-preset="train">Pulse train</button>
+          </div>
+          <details open>
+            <summary>Letter &amp; modifier composer</summary>
+            <label for="letter">Letter address</label
+            ><select id="letter" dir="rtl"></select>
+            <label for="addressValue"
+              >Address coupling · <output id="addressOutput"></output></label
+            ><input
+              id="addressValue"
+              type="range"
+              min="0"
+              max="100"
+              step="1"
+              value="0"
+            />
+            <div class="two">
+              <div>
+                <label for="vowel">Vowel / phase</label
+                ><select id="vowel"></select>
+              </div>
+              <div>
+                <label for="timing">Timing / tap</label
+                ><select id="timing"></select>
+              </div>
+            </div>
+            <label class="check"
+              ><input type="checkbox" id="dagesh" /> Dagesh: force 50/50
+              coupling</label
+            >
+            <button id="insert">
+              Append letter <span id="tokenPreview" lang="he" dir="rtl"></span>
+            </button>
+          </details>
+          <details>
+            <summary>Optical loop parameters</summary>
+            <div class="two">
+              <label
+                >Short delay (bins)<input
+                  id="shortDelay"
+                  type="number"
+                  min="1"
+                  max="16"
+                  step="1"
+              /></label>
+              <label
+                >Long delay (bins)<input
+                  id="longDelay"
+                  type="number"
+                  min="1"
+                  max="16"
+                  step="1"
+              /></label>
+              <label
+                >Short-loop loss (%)<input
+                  id="shortLoss"
+                  type="number"
+                  min="0"
+                  max="100"
+                  step="any"
+              /></label>
+              <label
+                >Long-loop loss (%)<input
+                  id="longLoss"
+                  type="number"
+                  min="0"
+                  max="100"
+                  step="any"
+              /></label>
+              <label
+                >Default output tap (%)<input
+                  id="defaultTap"
+                  type="number"
+                  min="0"
+                  max="100"
+                  step="any" /></label
+              ><label
+                >Long-arm phase bias (°)<input
+                  id="phaseBiasDegrees"
+                  type="number"
+                  min="-180"
+                  max="180"
+                  step="any"
+              /></label>
+            </div>
+            <p class="muted">
+              Each command occupies one discrete time bin. Loss and output tap
+              are optical power fractions.
+            </p>
+          </details>
+          <button class="primary" id="run">Run simulation</button>
+          <div id="status" role="status" aria-live="polite"></div>
+        </section>
+        <section class="panel visual">
+          <div class="flex">
+            <div>
+              <div class="eyebrow">DUAL RECIRCULATING LOOPS</div>
+              <h2>02 · Follow the light</h2>
+            </div>
+            <span id="stepTag" class="chip"></span>
+          </div>
+          <svg
+            viewBox="0 0 620 350"
+            role="img"
+            aria-label="Schematic of short and long loops connected to a central beam splitter, with separate output taps. Line brightness indicates stored field power."
+          >
+            <defs>
+              <linearGradient id="gold">
+                <stop stop-color="#b68c4a" />
+                <stop offset="1" stop-color="#f5d995" />
+              </linearGradient>
+              <linearGradient id="teal">
+                <stop stop-color="#2e8c87" />
+                <stop offset="1" stop-color="#9debe2" />
+              </linearGradient>
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="4" result="b" />
+                <feMerge>
+                  <feMergeNode in="b" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <g stroke="#284341" stroke-width="1" opacity=".5" fill="none">
+              <ellipse cx="305" cy="160" rx="289" ry="128" />
+              <ellipse
+                cx="305"
+                cy="160"
+                rx="235"
+                ry="101"
+                stroke-dasharray="3 10"
+              />
+            </g>
+            <path
+              id="shortPath"
+              d="M301 155 C251 48 81 34 58 157 C33 277 235 282 301 176"
+              fill="none"
+              stroke="url(#gold)"
+              stroke-width="8"
+              stroke-linecap="round"
+              filter="url(#glow)"
+            />
+            <path
+              id="longPath"
+              d="M315 155 C373 8 585 14 584 165 C582 317 374 315 315 176"
+              fill="none"
+              stroke="url(#teal)"
+              stroke-width="8"
+              stroke-linecap="round"
+              filter="url(#glow)"
+            />
+            <path
+              d="M301 165H262M315 165H350M262 165V303H180M350 165V303H440"
+              stroke="#8fa8a3"
+              stroke-width="2"
+              fill="none"
+              stroke-dasharray="5 6"
+            />
+            <rect
+              x="291"
+              y="149"
+              width="34"
+              height="34"
+              rx="5"
+              fill="#122a26"
+              stroke="#f5d995"
+              stroke-width="2"
+              transform="rotate(45 308 166)"
+            />
+            <text
+              x="308"
+              y="171"
+              text-anchor="middle"
+              fill="#f7e7be"
+              font-size="13"
+            >
+              C
+            </text>
+            <g fill="#dce7e1" font-size="17" text-anchor="middle">
+              <text x="152" y="137">SHORT LOOP</text>
+              <text id="loopShort" x="152" y="160" fill="#f5d995">—</text>
+              <text x="475" y="137">LONG LOOP</text>
+              <text id="loopLong" x="475" y="160" fill="#9debe2">—</text>
+              <text x="308" y="217" font-size="13">COUPLER</text>
+              <text x="181" y="330" fill="#f5d995">PORT A</text>
+              <text x="440" y="330" fill="#9debe2">PORT B</text>
+            </g>
+            <circle id="tapA" cx="180" cy="303" r="8" fill="#f5d995" />
+            <circle id="tapB" cx="440" cy="303" r="8" fill="#9debe2" />
+          </svg>
+          <p class="muted">
+            Schematic only: loop brightness represents stored power, not
+            physical waveguide dimensions.
+          </p>
+          <div class="transport">
+            <button id="previous" aria-label="Previous time bin">
+              Previous</button
+            ><button id="play">Play</button
+            ><button id="next" aria-label="Next time bin">Next</button
+            ><label class="sr-only" for="step">Time bin</label
+            ><input id="step" type="range" min="0" max="0" value="0" />
+          </div>
+          <div class="metrics">
+            <div>
+              <small>Active letter</small
+              ><strong lang="he" dir="rtl" id="activeLetter">—</strong>
+            </div>
+            <div><small>Coupling</small><strong id="coupling">—</strong></div>
+            <div>
+              <small>Effective phase</small><strong id="phase">—</strong>
+            </div>
+            <div>
+              <small>Gate identity</small
+              ><strong lang="he" dir="rtl" id="pair">—</strong>
+            </div>
+          </div>
+          <h3>Detected power this bin</h3>
+          <div class="barline">
+            <span>Port A</span>
+            <div class="bar"><i id="barA"></i></div>
+            <b id="powerA">—</b>
+          </div>
+          <div class="barline">
+            <span>Port B</span>
+            <div class="bar teal"><i id="barB"></i></div>
+            <b id="powerB">—</b>
+          </div>
+          <h3>Energy accounting (cumulative)</h3>
+          <div class="metrics">
+            <div><small>Output</small><strong id="out">—</strong></div>
+            <div><small>Loss</small><strong id="loss">—</strong></div>
+            <div><small>In loops</small><strong id="stored">—</strong></div>
+            <div><small>Accounted</small><strong id="balance">—</strong></div>
+          </div>
+        </section>
+      </div>
+      <section class="panel trace">
+        <div class="flex">
+          <div>
+            <div class="eyebrow">DA’AT · READOUT & EVIDENCE</div>
+            <h2>03 · Inspect the run</h2>
+          </div>
+          <button id="download">Export run JSON</button>
+        </div>
+        <p class="muted">
+          All 231 unordered letter pairs are valid address identities; a pair is
+          an annotation, not a new physical gate. The optical trace records
+          ordered operations and power.
+        </p>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bin</th>
+                <th>Token</th>
+                <th>Pair</th>
+                <th>Coupling</th>
+                <th>Phase</th>
+                <th>Port A</th>
+                <th>Port B</th>
+                <th>Stored</th>
+              </tr>
+            </thead>
+            <tbody id="trace"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="panel trace">
+        <div class="eyebrow">EXPERIMENT · DA’AT FEEDBACK</div>
+        <h2>04 · Find the bright port</h2>
+        <p>
+          Simulate drift in the long arm. Scan the distinct available vowel
+          phase settings, measure detector power, and choose the brightest
+          tested setting. This is a finite classical measurement-feedback
+          demonstration, not a physical servo.
+        </p>
+        <div class="two">
+          <label
+            >Simulated drift (degrees)<input
+              id="scanBias"
+              type="number"
+              min="-180"
+              max="180"
+              value="90"
+              step="any" /></label
+          ><label
+            >Target detector<select id="scanPort">
+              <option value="A">Port A</option>
+              <option value="B">Port B</option>
+            </select></label
+          >
+        </div>
+        <button id="scan">Scan &amp; load best program</button>
+        <div id="scanResult" role="status" aria-live="polite"></div>
+      </section>
+      <section class="panel explanation">
+        <h2>How the model works</h2>
+        <p>
+          Each letter selects one of 22 adjustable power-coupling addresses. A
+          vowel sets the long-arm phase; dagesh overrides the address to a
+          balanced splitter. Etnachta retains the circulating light, while
+          Tipcha taps it out. These assignments are proposed controls, not
+          traditional meanings of the marks. Unsupported marks fail closed.
+        </p>
+        <p>
+          One normalized coherent pulse enters the short arm at bin zero. A
+          unitary two-port coupler mixes the returning complex amplitudes. Each
+          output tap and each loop loss is accounted for, including energy still
+          traveling when the program ends. Equal loop delays permit a two-stage
+          interference test; unequal delays model temporal separation.
+        </p>
+        <p>
+          Research precedent:
+          <a href="https://www.nature.com/articles/s41566-023-01327-5"
+            >recirculating photonic meshes</a
+          >
+          and
+          <a href="https://www.nature.com/articles/s41467-026-74861-9"
+            >time-multiplexed dual-loop processors</a
+          >. No semiconductor layout, calibrated hardware controller, quantum
+          behavior, or historical claim is implied.
+        </p>
+      </section>
+    </main>
+    <footer>IVRIT TORUS · EXPERIMENTAL PROFILE 0.1 · QUANTUM ETZ CHAIM</footer>
+    <script type="module" src="./src/ivrit-torus-ui.ts"></script>
+  </body>
+</html>
