@@ -570,6 +570,16 @@
         color: var(--gold-2);
         font: 26px/1.2 var(--serif);
       }
+      .qasm-controls select {
+        width: 100%;
+        margin-bottom: 12px;
+        padding: 10px;
+        background: #050c0b;
+        color: var(--ivory);
+        border: 1px solid var(--line);
+        font: 13px/1.4 var(--mono);
+      }
+      .qasm-controls select:focus-visible,
       .qasm-controls input:focus-visible {
         outline: 2px solid var(--cyan);
         outline-offset: 2px;
@@ -599,6 +609,130 @@
         color: #a9d8cf;
         font: 12px/1.72 var(--mono);
         white-space: pre;
+      }
+      .qasm-sim-panel {
+        margin-top: 18px;
+        padding: clamp(16px, 3vw, 28px);
+        border: 1px solid var(--line);
+        background: #091411;
+      }
+      .qasm-sim-panel[hidden] {
+        display: none;
+      }
+      .qasm-sim-panel h3 {
+        margin: 8px 0;
+        font: 400 28px/1.2 var(--serif);
+      }
+      .qasm-sim-explanation,
+      #qasm-sim-status {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+      .qasm-sim-table {
+        overflow-x: auto;
+        max-width: 100%;
+      }
+      .qasm-sim-panel table {
+        width: 100%;
+        border-collapse: collapse;
+        font: 12px/1.4 var(--mono);
+      }
+      .qasm-sim-panel caption {
+        text-align: left;
+        color: var(--muted);
+        padding: 15px 0 8px;
+      }
+      .qasm-sim-panel th,
+      .qasm-sim-panel td {
+        padding: 9px 6px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        white-space: nowrap;
+      }
+      .qasm-sim-panel progress {
+        width: 100%;
+        min-width: 48px;
+        accent-color: var(--cyan);
+      }
+      .qasm-gate-cell {
+        color: var(--cyan);
+        font-weight: 600;
+      }
+      .qasm-handoff {
+        margin: 0 0 18px;
+        scroll-margin-top: 96px;
+      }
+      .qasm-handoff summary {
+        cursor: pointer;
+        color: var(--gold-2);
+        font: 400 15px/1.5 var(--mono);
+      }
+      .qasm-handoff label,
+      #qasm-handoff-status {
+        font-size: 13px;
+        line-height: 1.6;
+      }
+      .qasm-handoff input {
+        display: block;
+        max-width: 100%;
+        margin-top: 10px;
+      }
+      .qasm-handoff dl {
+        display: grid;
+        grid-template-columns: minmax(90px, 1fr) minmax(0, 2fr);
+        gap: 8px;
+        font: 12px/1.5 var(--mono);
+        overflow-wrap: anywhere;
+      }
+      .qasm-handoff dd {
+        margin: 0;
+        color: var(--cyan);
+        text-align: left;
+      }
+      .qasm-sampling-details {
+        margin: 12px 0 18px;
+        border-top: 1px solid var(--line);
+        padding-top: 12px;
+      }
+      .qasm-sampling-details summary {
+        cursor: pointer;
+        color: var(--gold-2);
+        padding: 5px 0;
+        font-size: 13px;
+      }
+      .qasm-sampling-details summary:focus-visible {
+        outline: 2px solid var(--cyan);
+        outline-offset: 2px;
+      }
+      .qasm-sampling-details label {
+        margin: 14px 0 7px;
+      }
+      .qasm-sampling-details input {
+        font: 16px/1.4 var(--mono);
+        padding: 10px;
+      }
+      .qasm-evidence-details {
+        margin-top: 20px;
+        border-top: 1px solid var(--line);
+        padding-top: 16px;
+      }
+      .qasm-evidence-details summary {
+        cursor: pointer;
+        color: var(--gold-2);
+        padding: 5px 0;
+      }
+      .qasm-evidence-details input {
+        display: block;
+        max-width: 100%;
+        margin: 10px 0;
+      }
+      .qasm-evidence-details p {
+        font-size: 13px;
+        line-height: 1.6;
+      }
+      .qasm-run-action {
+        margin-top: 10px;
       }
       .qasm-map {
         display: grid;
@@ -1018,8 +1152,10 @@
           <p class="independent-note">
             Independent project. Quantum Etz Chaim is not affiliated with,
             endorsed by, or part of the OpenQASM or Qiskit projects. The current
-            QEC projection is intentionally described as emit-only while
-            independent compatibility evidence is expanded.
+            symbolic runtime emits an OpenQASM projection without executing it.
+            A separate optional browser simulator evaluates the supported 3.0
+            and experimental 3.1 circuit subsets on a classical device, not
+            quantum hardware.
           </p>
         </div>
 
@@ -1434,7 +1570,9 @@
         <div class="shell">
           <div class="section-head">
             <div>
-              <div class="eyebrow">Live projection / profile 0.1</div>
+              <div class="eyebrow">
+                Live projection / frozen 0.1 · experimental 0.2
+              </div>
               <h2>
                 Put Hebrew source on one side. Inspect OpenQASM on the other.
               </h2>
@@ -1442,12 +1580,51 @@
             <p class="section-intro">
               This browser demo uses the repository’s real compiler function,
               not a hand-written example. The default target allocates three
-              qubits. The current profile emits an `OPENQASM 3.0;` declaration
-              while the broader OpenQASM project currently identifies 3.1 as its
-              current public specification. That version question is part of the
-              review we are asking for.
+              qubits. OpenQASM 3.0 remains the frozen default. The optional 3.1
+              target is a semantic-hold experiment: it changes the declared
+              version and profile, not the mapped gate semantics.
             </p>
           </div>
+          <details
+            id="ivritcode"
+            class="qasm-sim-panel qasm-handoff"
+            aria-labelledby="qasm-handoff-title"
+          >
+            <summary id="qasm-handoff-title">
+              Optional: inspect an IvritCode run
+            </summary>
+            <p class="qasm-sim-explanation">
+              An IvritCode Run Passport link can open this panel, or choose a
+              local artifact. Nothing runs automatically. The record describes
+              symbolic execution; the QASM lab separately projects the Hebrew
+              source to a circuit. Larger or private artifacts can stay in your
+              browser by using a local file.
+            </p>
+            <p id="qasm-handoff-status" role="status">No artifact selected.</p>
+            <dl id="qasm-handoff-summary"></dl>
+            <label for="qasm-handoff-file"
+              >Choose an IvritCode Passport or Exchange JSON</label
+            >
+            <input
+              type="file"
+              accept=".json,application/json"
+              id="qasm-handoff-file"
+            />
+            <div class="hero-actions">
+              <button
+                type="button"
+                class="button"
+                id="qasm-handoff-load"
+                disabled
+              >
+                Load source in QASM lab
+              </button>
+              <button type="button" class="button" id="qasm-handoff-clear">
+                Clear artifact
+              </button>
+              <a class="button" href="https://ivritcode.org/">Open IvritCode</a>
+            </div>
+          </details>
           <div class="qasm-lab">
             <div class="qasm-controls">
               <div class="eyebrow">IvritCode source</div>
@@ -1456,7 +1633,9 @@
                 Use Hebrew letters only. Niqqud and cantillation are stripped;
                 final forms are normalized. Try
                 <span lang="he" dir="rtl">אור</span> or
-                <span lang="he" dir="rtl">שלום</span>.
+                <span lang="he" dir="rtl">שלום</span>. For an ideal Bell-pair
+                example, try the synthetic instruction sequence
+                <span lang="he" dir="rtl">האאס</span>.
               </p>
               <label for="qasm-source">Source</label>
               <input
@@ -1466,9 +1645,57 @@
                 dir="rtl"
                 autocomplete="off"
               />
+              <label for="qasm-version">Projection version</label>
+              <select id="qasm-version">
+                <option value="3.0" selected>
+                  OpenQASM 3.0 · frozen profile
+                </option>
+                <option value="3.1">OpenQASM 3.1 · experimental</option>
+              </select>
+              <p id="qasm-version-note">
+                The experimental target keeps the same 22 gate mappings and
+                operand rules. Run Passports retain profile 0.1.
+              </p>
+              <details class="qasm-sampling-details">
+                <summary>Optional: classical sampling settings</summary>
+                <p id="qasm-sampling-help">
+                  Samples affect the reproducible classical counts, not the
+                  ideal probabilities or compiled circuit. No physical quantum
+                  job is sent.
+                </p>
+                <label for="qasm-samples">Classical samples (1–4096)</label>
+                <input
+                  id="qasm-samples"
+                  type="text"
+                  inputmode="numeric"
+                  value="1024"
+                  autocomplete="off"
+                  aria-describedby="qasm-sampling-help"
+                />
+                <label for="qasm-seed">Seed (0–4294967295)</label>
+                <input
+                  id="qasm-seed"
+                  type="text"
+                  inputmode="numeric"
+                  value="17"
+                  autocomplete="off"
+                  aria-describedby="qasm-sampling-help"
+                />
+              </details>
               <button class="button primary" id="compile-qasm" type="button">
                 Compile to OpenQASM →
               </button>
+              <button
+                class="button qasm-run-action"
+                id="run-qasm"
+                type="button"
+              >
+                Run QASM · local simulation
+              </button>
+              <p id="qasm-sim-status" role="status">
+                Run the compiled circuit to inspect its ideal measurement
+                outcomes.
+              </p>
               <span class="qasm-status" id="qasm-status"
                 >PROFILE READY / ivritcode-openqasm-0.1</span
               >
@@ -1492,8 +1719,151 @@
             </div>
             <div class="qasm-output-shell">
               <pre id="qasm-output" aria-live="polite"></pre>
+              <button
+                class="button qasm-run-action"
+                id="qasm-download"
+                type="button"
+                disabled
+              >
+                Download QASM
+              </button>
             </div>
           </div>
+          <section
+            class="qasm-sim-panel"
+            id="qasm-simulation"
+            hidden
+            aria-labelledby="qasm-sim-heading"
+          >
+            <div class="eyebrow" id="qasm-sim-profile">
+              Ideal classical simulator / profile 0.1 (frozen)
+            </div>
+            <h3 id="qasm-sim-heading">Measurement outcomes</h3>
+            <p class="qasm-sim-explanation">
+              Probabilities from an ideal, noise-free statevector initialized to
+              |000⟩. Sample counts use a fixed classical seed for
+              reproducibility; bitstrings are q[2] q[1] q[0]. This simulates the
+              OpenQASM projection, not the Hebrew symbolic machine or quantum
+              hardware.
+            </p>
+            <div
+              class="qasm-sim-table"
+              tabindex="0"
+              role="region"
+              aria-label="Measurement probability table"
+            >
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Outcome</th>
+                    <th scope="col">Probability</th>
+                    <th scope="col">Distribution</th>
+                    <th scope="col">Count</th>
+                  </tr>
+                </thead>
+                <tbody id="qasm-histogram"></tbody>
+              </table>
+            </div>
+            <div
+              class="qasm-sim-table"
+              id="qasm-circuit"
+              tabindex="0"
+              role="region"
+              aria-label="Circuit sequence"
+            ></div>
+            <details class="qasm-evidence-details">
+              <summary>Research evidence and external comparison</summary>
+              <p class="qasm-sim-explanation">
+                Offline rehearsal: 196 circuits were imported, routed and
+                checked on a synthetic three-qubit chain. Layout-adjusted states
+                and actual classical bit ordering matched the ideal reference.
+                <a href="evidence/qasm-synthetic-isa-rehearsal.json"
+                  >Inspect the synthetic-target report.</a
+                >
+                No physical backend or calibration was used.
+              </p>
+              <p class="qasm-sim-explanation">
+                Download a replayable local record. For an independent hardware
+                run, take the QASM to your own
+                <a
+                  href="https://quantum.cloud.ibm.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >IBM Quantum account</a
+                >
+                or another compatible provider. QEC does not submit jobs or
+                access credentials. The optional comparison below uses counts
+                you supply; it cannot attest to the provider, job or hardware
+                execution.
+              </p>
+              <p class="qasm-sim-explanation">
+                <a href="docs/QASM_PROVIDER_PREPARATION.md"
+                  >Offline provider-preparation guide</a
+                >: make a hash-bound QASM/QPY experiment package with
+                independent replay and a blank job checklist. No provider
+                connection or submission.
+              </p>
+              <div class="hero-actions">
+                <button class="button" type="button" id="qasm-export-evidence">
+                  Export simulation evidence
+                </button>
+                <button
+                  class="button"
+                  type="button"
+                  id="qasm-measurement-template"
+                >
+                  Download counts template
+                </button>
+              </div>
+              <p class="qasm-sim-explanation">
+                Fill in the template using your provider's actual results (bit
+                order q[2] q[1] q[0]); leave its exact circuit hash unchanged.
+                Sparse zero counts are fine. A matching hash and distribution do
+                not prove entanglement or hardware provenance.
+              </p>
+              <label for="qasm-import-measurements"
+                >Compare a supplied measurements JSON file</label
+              >
+              <input
+                type="file"
+                id="qasm-import-measurements"
+                accept=".json,application/json"
+              />
+              <p id="qasm-evidence-status" role="status"></p>
+              <div
+                class="qasm-sim-table"
+                id="qasm-measurement-comparison"
+              ></div>
+            </details>
+          </section>
+          <details class="qasm-sim-panel qasm-handoff" id="qasm-saved-replay">
+            <summary>Optional: replay saved simulation evidence</summary>
+            <p class="qasm-sim-explanation">
+              Open a previously exported QEC simulation JSON to independently
+              reconstruct and check its exact circuit, recorded seed, samples
+              and outcomes locally. This does not change the active lab or
+              establish where a record originated. Nothing is uploaded.
+            </p>
+            <label for="qasm-replay-file">Choose saved simulation JSON</label>
+            <input
+              type="file"
+              id="qasm-replay-file"
+              accept=".json,application/json"
+            />
+            <button type="button" class="button" id="qasm-replay-clear">
+              Clear replay
+            </button>
+            <p id="qasm-replay-status" role="status">
+              No saved simulation selected.
+            </p>
+            <div
+              class="qasm-sim-table"
+              id="qasm-replay-result"
+              role="region"
+              aria-label="Saved simulation replay result"
+              tabindex="0"
+            ></div>
+          </details>
           <ul
             class="qasm-map"
             id="qasm-map"
@@ -1758,9 +2128,15 @@
 
     <script type="module">
       import {
-        compileIvritToOpenQasm,
+        compileIvritToOpenQasmVersion,
         IVRIT_OPENQASM_GATES,
       } from "./src/openqasm.ts";
+      import {
+        clearSimulation,
+        downloadCompiledQasm,
+        renderSimulation,
+      } from "./src/qasm-simulator-ui.ts";
+      import { wireQasmHandoff } from "./src/qasm-handoff-ui.ts";
 
       const menuToggle = document.querySelector(".menu-toggle");
       const primaryNav = document.querySelector("#primary-nav");
@@ -1901,10 +2277,16 @@
       selectNode("tiferet");
 
       const sourceInput = document.querySelector("#qasm-source");
+      const versionInput = document.querySelector("#qasm-version");
       const qasmOutput = document.querySelector("#qasm-output");
       const qasmStatus = document.querySelector("#qasm-status");
       const compileButton = document.querySelector("#compile-qasm");
       const qasmMap = document.querySelector("#qasm-map");
+      const downloadButton = document.querySelector("#qasm-download");
+      downloadButton.addEventListener("click", () => {
+        if (qasmStatus.dataset.state === "valid")
+          downloadCompiledQasm(qasmOutput.textContent);
+      });
 
       IVRIT_OPENQASM_GATES.forEach((gate) => {
         const item = document.createElement("li");
@@ -1914,24 +2296,65 @@
       });
 
       function renderQasm() {
+        clearSimulation();
         try {
           const source = sourceInput.value.trim();
-          qasmOutput.textContent = compileIvritToOpenQasm(source, 3);
+          const version = versionInput.value;
+          qasmOutput.textContent = compileIvritToOpenQasmVersion(
+            source,
+            version,
+            3,
+          );
           qasmStatus.textContent =
-            "CANONICAL CORPUS EXTERNALLY VALIDATED / broader review requested";
+            version === "3.0"
+              ? "OPENQASM 3.0 FROZEN PROJECTION COMPILED / RUN LOCALLY"
+              : "OPENQASM 3.1 EXPERIMENTAL PROJECTION COMPILED / RUN LOCALLY";
           qasmStatus.dataset.state = "valid";
+          downloadButton.disabled = false;
         } catch (error) {
           qasmOutput.textContent = "";
           qasmStatus.textContent =
             error instanceof Error ? error.message : String(error);
           qasmStatus.dataset.state = "invalid";
+          downloadButton.disabled = true;
         }
       }
       compileButton.addEventListener("click", renderQasm);
+      document.querySelector("#run-qasm").addEventListener("click", () => {
+        renderQasm();
+        if (qasmStatus.dataset.state === "valid")
+          renderSimulation(
+            sourceInput.value.trim(),
+            qasmOutput.textContent,
+            document.querySelector("#qasm-samples").value,
+            document.querySelector("#qasm-seed").value,
+          );
+      });
+      function invalidateQasm(message) {
+        clearSimulation();
+        qasmOutput.textContent = "";
+        qasmStatus.textContent = message;
+        qasmStatus.dataset.state = "pending";
+        downloadButton.disabled = true;
+      }
+      sourceInput.addEventListener("input", () =>
+        invalidateQasm("SOURCE CHANGED / COMPILE OR RUN"),
+      );
+      versionInput.addEventListener("change", () =>
+        invalidateQasm("VERSION CHANGED / COMPILE OR RUN"),
+      );
+      for (const id of ["#qasm-samples", "#qasm-seed"]) {
+        document.querySelector(id).addEventListener("input", () => {
+          clearSimulation();
+          document.querySelector("#qasm-sim-status").textContent =
+            "Sampling settings changed. Run the circuit again to inspect new classical counts.";
+        });
+      }
       sourceInput.addEventListener("keydown", (event) => {
         if (event.key === "Enter") renderQasm();
       });
       renderQasm();
+      wireQasmHandoff();
     </script>
   </body>
 </html>

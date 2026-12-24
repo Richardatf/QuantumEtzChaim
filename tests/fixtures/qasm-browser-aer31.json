@@ -1,0 +1,1392 @@
+{
+  "validator": {
+    "qiskit": "2.5.0",
+    "qiskit-aer": "0.18.4",
+    "qiskit-qasm3-import": "0.6.0"
+  },
+  "scope": "Ideal unitary statevector before final measurement; little endian q[0].",
+  "cases": [
+    {
+      "id": "א-zero",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\np(0) q[0];\nresult = measure q;",
+      "amplitudes": [
+        [1.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "id": "א-ones",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nx q[0];\nx q[1];\nx q[2];\np(0) q[1];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [1.0, 0.0]
+      ]
+    },
+    {
+      "id": "א-superposition",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[0];\nh q[1];\nh q[2];\ns q[1];\nt q[2];\np(0) q[2];\nresult = measure q;",
+      "amplitudes": [
+        [0.35355339059327384, 0.0],
+        [0.3535533905932738, 0.0],
+        [0.0, 0.3535533905932738],
+        [0.0, 0.35355339059327373],
+        [0.25, 0.25],
+        [0.24999999999999994, 0.24999999999999994],
+        [-0.24999999999999994, 0.24999999999999994],
+        [-0.24999999999999992, 0.24999999999999992]
+      ]
+    },
+    {
+      "id": "א-entangled",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[2];\ncx q[2], q[0];\nx q[1];\ns q[0];\np(0) q[0];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [-0.0, 0.0],
+        [0.7071067811865476, 0.0],
+        [-0.0, 0.0],
+        [0.0, 0.0],
+        [-0.0, 0.0],
+        [0.0, 0.0],
+        [-0.0, 0.7071067811865475]
+      ]
+    },
+    {
+      "id": "ב-zero",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nx q[0];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [1.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "id": "ב-ones",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nx q[0];\nx q[1];\nx q[2];\nx q[1];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [1.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "id": "ב-superposition",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[0];\nh q[1];\nh q[2];\ns q[1];\nt q[2];\nx q[2];\nresult = measure q;",
+      "amplitudes": [
+        [0.25, 0.25],
+        [0.24999999999999994, 0.24999999999999994],
+        [-0.24999999999999994, 0.24999999999999994],
+        [-0.24999999999999992, 0.24999999999999992],
+        [0.35355339059327384, 0.0],
+        [0.3535533905932738, 0.0],
+        [0.0, 0.3535533905932738],
+        [0.0, 0.35355339059327373]
+      ]
+    },
+    {
+      "id": "ב-entangled",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[2];\ncx q[2], q[0];\nx q[1];\ns q[0];\nx q[0];\nresult = measure q;",
+      "amplitudes": [
+        [-0.0, 0.0],
+        [0.0, 0.0],
+        [-0.0, 0.0],
+        [0.7071067811865476, 0.0],
+        [-0.0, 0.0],
+        [0.0, 0.0],
+        [-0.0, 0.7071067811865475],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "id": "ג-zero",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\ny q[0];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, -0.0],
+        [0.0, 1.0],
+        [0.0, -0.0],
+        [0.0, 0.0],
+        [0.0, -0.0],
+        [0.0, 0.0],
+        [0.0, -0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "id": "ג-ones",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nx q[0];\nx q[1];\nx q[2];\ny q[1];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, -0.0],
+        [0.0, -0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, -0.0],
+        [0.0, -1.0],
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "id": "ג-superposition",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[0];\nh q[1];\nh q[2];\ns q[1];\nt q[2];\ny q[2];\nresult = measure q;",
+      "amplitudes": [
+        [0.25, -0.25],
+        [0.24999999999999994, -0.24999999999999994],
+        [0.24999999999999994, 0.24999999999999994],
+        [0.24999999999999992, 0.24999999999999992],
+        [0.0, 0.35355339059327384],
+        [0.0, 0.3535533905932738],
+        [-0.3535533905932738, 0.0],
+        [-0.35355339059327373, 0.0]
+      ]
+    },
+    {
+      "id": "ג-entangled",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[2];\ncx q[2], q[0];\nx q[1];\ns q[0];\ny q[0];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.7071067811865476],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.7071067811865475, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "id": "ד-zero",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nz q[0];\nresult = measure q;",
+      "amplitudes": [
+        [1.0, 0.0],
+        [-0.0, 0.0],
+        [0.0, 0.0],
+        [-0.0, 0.0],
+        [0.0, 0.0],
+        [-0.0, 0.0],
+        [0.0, 0.0],
+        [-0.0, 0.0]
+      ]
+    },
+    {
+      "id": "ד-ones",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nx q[0];\nx q[1];\nx q[2];\nz q[1];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [-0.0, 0.0],
+        [-0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [-0.0, 0.0],
+        [-1.0, 0.0]
+      ]
+    },
+    {
+      "id": "ד-superposition",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[0];\nh q[1];\nh q[2];\ns q[1];\nt q[2];\nz q[2];\nresult = measure q;",
+      "amplitudes": [
+        [0.35355339059327384, 0.0],
+        [0.3535533905932738, 0.0],
+        [0.0, 0.3535533905932738],
+        [0.0, 0.35355339059327373],
+        [-0.25, -0.25],
+        [-0.24999999999999994, -0.24999999999999994],
+        [0.24999999999999994, -0.24999999999999994],
+        [0.24999999999999992, -0.24999999999999992]
+      ]
+    },
+    {
+      "id": "ד-entangled",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[2];\ncx q[2], q[0];\nx q[1];\ns q[0];\nz q[0];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [0.0, -0.0],
+        [0.7071067811865476, 0.0],
+        [0.0, -0.0],
+        [0.0, 0.0],
+        [0.0, -0.0],
+        [0.0, 0.0],
+        [0.0, -0.7071067811865475]
+      ]
+    },
+    {
+      "id": "ה-zero",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[0];\nresult = measure q;",
+      "amplitudes": [
+        [0.7071067811865476, 0.0],
+        [0.7071067811865475, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "id": "ה-ones",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nx q[0];\nx q[1];\nx q[2];\nh q[1];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.7071067811865475, -8.659560562354932e-17],
+        [0.0, 0.0],
+        [-0.7071067811865476, 8.659560562354934e-17]
+      ]
+    },
+    {
+      "id": "ה-superposition",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[0];\nh q[1];\nh q[2];\ns q[1];\nt q[2];\nh q[2];\nresult = measure q;",
+      "amplitudes": [
+        [0.426776695296637, 0.17677669529663684],
+        [0.4267766952966369, 0.1767766952966368],
+        [-0.1767766952966368, 0.4267766952966369],
+        [-0.17677669529663678, 0.42677669529663687],
+        [0.07322330470336313, -0.17677669529663687],
+        [0.0732233047033631, -0.17677669529663684],
+        [0.17677669529663684, 0.0732233047033631],
+        [0.1767766952966368, 0.07322330470336308]
+      ]
+    },
+    {
+      "id": "ה-entangled",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[2];\ncx q[2], q[0];\nx q[1];\ns q[0];\nh q[0];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.5000000000000001, 0.0],
+        [0.5, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [6.123233995736765e-17, 0.4999999999999999],
+        [-6.123233995736766e-17, -0.5]
+      ]
+    },
+    {
+      "id": "ו-zero",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\ns q[0];\nresult = measure q;",
+      "amplitudes": [
+        [1.0, 0.0],
+        [-0.0, 0.0],
+        [0.0, 0.0],
+        [-0.0, 0.0],
+        [0.0, 0.0],
+        [-0.0, 0.0],
+        [0.0, 0.0],
+        [-0.0, 0.0]
+      ]
+    },
+    {
+      "id": "ו-ones",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nx q[0];\nx q[1];\nx q[2];\ns q[1];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [-0.0, 0.0],
+        [-0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [-0.0, 0.0],
+        [-0.0, 1.0]
+      ]
+    },
+    {
+      "id": "ו-superposition",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[0];\nh q[1];\nh q[2];\ns q[1];\nt q[2];\ns q[2];\nresult = measure q;",
+      "amplitudes": [
+        [0.35355339059327384, 0.0],
+        [0.3535533905932738, 0.0],
+        [0.0, 0.3535533905932738],
+        [0.0, 0.35355339059327373],
+        [-0.25, 0.25],
+        [-0.24999999999999994, 0.24999999999999994],
+        [-0.24999999999999994, -0.24999999999999994],
+        [-0.24999999999999992, -0.24999999999999992]
+      ]
+    },
+    {
+      "id": "ו-entangled",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[2];\ncx q[2], q[0];\nx q[1];\ns q[0];\ns q[0];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [-0.0, -0.0],
+        [0.7071067811865476, 0.0],
+        [-0.0, -0.0],
+        [0.0, 0.0],
+        [-0.0, -0.0],
+        [0.0, 0.0],
+        [-0.7071067811865475, -0.0]
+      ]
+    },
+    {
+      "id": "ז-zero",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nsdg q[0];\nresult = measure q;",
+      "amplitudes": [
+        [1.0, 0.0],
+        [0.0, -0.0],
+        [0.0, 0.0],
+        [0.0, -0.0],
+        [0.0, 0.0],
+        [0.0, -0.0],
+        [0.0, 0.0],
+        [0.0, -0.0]
+      ]
+    },
+    {
+      "id": "ז-ones",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nx q[0];\nx q[1];\nx q[2];\nsdg q[1];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, -0.0],
+        [0.0, -0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, -0.0],
+        [0.0, -1.0]
+      ]
+    },
+    {
+      "id": "ז-superposition",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[0];\nh q[1];\nh q[2];\ns q[1];\nt q[2];\nsdg q[2];\nresult = measure q;",
+      "amplitudes": [
+        [0.35355339059327384, 0.0],
+        [0.3535533905932738, 0.0],
+        [0.0, 0.3535533905932738],
+        [0.0, 0.35355339059327373],
+        [0.25, -0.25],
+        [0.24999999999999994, -0.24999999999999994],
+        [0.24999999999999994, 0.24999999999999994],
+        [0.24999999999999992, 0.24999999999999992]
+      ]
+    },
+    {
+      "id": "ז-entangled",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[2];\ncx q[2], q[0];\nx q[1];\ns q[0];\nsdg q[0];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.7071067811865476, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.7071067811865475, 0.0]
+      ]
+    },
+    {
+      "id": "ח-zero",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nt q[0];\nresult = measure q;",
+      "amplitudes": [
+        [1.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "id": "ח-ones",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nx q[0];\nx q[1];\nx q[2];\nt q[1];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.7071067811865475, 0.7071067811865475]
+      ]
+    },
+    {
+      "id": "ח-superposition",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[0];\nh q[1];\nh q[2];\ns q[1];\nt q[2];\nt q[2];\nresult = measure q;",
+      "amplitudes": [
+        [0.35355339059327384, 0.0],
+        [0.3535533905932738, 0.0],
+        [0.0, 0.3535533905932738],
+        [0.0, 0.35355339059327373],
+        [0.0, 0.35355339059327373],
+        [0.0, 0.3535533905932737],
+        [-0.3535533905932737, 0.0],
+        [-0.3535533905932736, 0.0]
+      ]
+    },
+    {
+      "id": "ח-entangled",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[2];\ncx q[2], q[0];\nx q[1];\ns q[0];\nt q[0];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [-0.0, 0.0],
+        [0.7071067811865476, 0.0],
+        [-0.0, 0.0],
+        [0.0, 0.0],
+        [-0.0, 0.0],
+        [0.0, 0.0],
+        [-0.4999999999999999, 0.4999999999999999]
+      ]
+    },
+    {
+      "id": "ט-zero",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\ntdg q[0];\nresult = measure q;",
+      "amplitudes": [
+        [1.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "id": "ט-ones",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nx q[0];\nx q[1];\nx q[2];\ntdg q[1];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.7071067811865475, -0.7071067811865475]
+      ]
+    },
+    {
+      "id": "ט-superposition",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[0];\nh q[1];\nh q[2];\ns q[1];\nt q[2];\ntdg q[2];\nresult = measure q;",
+      "amplitudes": [
+        [0.35355339059327384, 0.0],
+        [0.3535533905932738, 0.0],
+        [0.0, 0.3535533905932738],
+        [0.0, 0.35355339059327373],
+        [0.35355339059327373, 0.0],
+        [0.3535533905932737, 0.0],
+        [0.0, 0.3535533905932737],
+        [0.0, 0.3535533905932736]
+      ]
+    },
+    {
+      "id": "ט-entangled",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[2];\ncx q[2], q[0];\nx q[1];\ns q[0];\ntdg q[0];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.7071067811865476, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.4999999999999999, 0.4999999999999999]
+      ]
+    },
+    {
+      "id": "י-zero",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nsx q[0];\nresult = measure q;",
+      "amplitudes": [
+        [0.5, 0.5],
+        [0.5, -0.5],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "id": "י-ones",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nx q[0];\nx q[1];\nx q[2];\nsx q[1];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.5, -0.5],
+        [0.0, 0.0],
+        [0.5, 0.5]
+      ]
+    },
+    {
+      "id": "י-superposition",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[0];\nh q[1];\nh q[2];\ns q[1];\nt q[2];\nsx q[2];\nresult = measure q;",
+      "amplitudes": [
+        [0.4267766952966369, 0.17677669529663692],
+        [0.42677669529663687, 0.1767766952966369],
+        [-0.1767766952966369, 0.42677669529663687],
+        [-0.17677669529663687, 0.42677669529663675],
+        [0.17677669529663692, 0.07322330470336308],
+        [0.1767766952966369, 0.07322330470336305],
+        [-0.07322330470336305, 0.1767766952966369],
+        [-0.07322330470336305, 0.17677669529663687]
+      ]
+    },
+    {
+      "id": "י-entangled",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[2];\ncx q[2], q[0];\nx q[1];\ns q[0];\nsx q[0];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.3535533905932738, 0.3535533905932738],
+        [0.3535533905932738, -0.3535533905932738],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.35355339059327373, 0.35355339059327373],
+        [-0.35355339059327373, 0.35355339059327373]
+      ]
+    },
+    {
+      "id": "כ-zero",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nrx(pi/2) q[0];\nresult = measure q;",
+      "amplitudes": [
+        [0.7071067811865476, 0.0],
+        [0.0, -0.7071067811865475],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "id": "כ-ones",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nx q[0];\nx q[1];\nx q[2];\nrx(pi/2) q[1];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, -0.7071067811865475],
+        [0.0, 0.0],
+        [0.7071067811865476, 0.0]
+      ]
+    },
+    {
+      "id": "כ-superposition",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[0];\nh q[1];\nh q[2];\ns q[1];\nt q[2];\nrx(pi/2) q[2];\nresult = measure q;",
+      "amplitudes": [
+        [0.4267766952966369, -0.17677669529663687],
+        [0.42677669529663687, -0.17677669529663684],
+        [0.17677669529663684, 0.42677669529663687],
+        [0.1767766952966368, 0.4267766952966368],
+        [0.1767766952966369, -0.07322330470336316],
+        [0.17677669529663687, -0.07322330470336313],
+        [0.07322330470336313, 0.17677669529663687],
+        [0.0732233047033631, 0.17677669529663684]
+      ]
+    },
+    {
+      "id": "כ-entangled",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[2];\ncx q[2], q[0];\nx q[1];\ns q[0];\nrx(pi/2) q[0];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.5000000000000001, 0.0],
+        [0.0, -0.5],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.4999999999999999, 0.0],
+        [0.0, 0.5]
+      ]
+    },
+    {
+      "id": "ל-zero",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nry(pi/2) q[0];\nresult = measure q;",
+      "amplitudes": [
+        [0.7071067811865476, 0.0],
+        [0.7071067811865475, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "id": "ל-ones",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nx q[0];\nx q[1];\nx q[2];\nry(pi/2) q[1];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [-0.7071067811865475, 0.0],
+        [0.0, 0.0],
+        [0.7071067811865476, 0.0]
+      ]
+    },
+    {
+      "id": "ל-superposition",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[0];\nh q[1];\nh q[2];\ns q[1];\nt q[2];\nry(pi/2) q[2];\nresult = measure q;",
+      "amplitudes": [
+        [0.07322330470336319, -0.17677669529663687],
+        [0.07322330470336322, -0.17677669529663684],
+        [0.17677669529663684, 0.07322330470336322],
+        [0.1767766952966368, 0.07322330470336319],
+        [0.426776695296637, 0.1767766952966369],
+        [0.42677669529663687, 0.17677669529663687],
+        [-0.17677669529663687, 0.42677669529663687],
+        [-0.17677669529663684, 0.42677669529663675]
+      ]
+    },
+    {
+      "id": "ל-entangled",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[2];\ncx q[2], q[0];\nx q[1];\ns q[0];\nry(pi/2) q[0];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.5000000000000001, 0.0],
+        [0.5, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, -0.4999999999999999],
+        [0.0, 0.5]
+      ]
+    },
+    {
+      "id": "מ-zero",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nrz(pi/2) q[0];\nresult = measure q;",
+      "amplitudes": [
+        [0.7071067811865476, -0.7071067811865475],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "id": "מ-ones",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nx q[0];\nx q[1];\nx q[2];\nrz(pi/2) q[1];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.7071067811865476, 0.7071067811865475]
+      ]
+    },
+    {
+      "id": "מ-superposition",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[0];\nh q[1];\nh q[2];\ns q[1];\nt q[2];\nrz(pi/2) q[2];\nresult = measure q;",
+      "amplitudes": [
+        [0.25000000000000006, -0.25000000000000006],
+        [0.25000000000000006, -0.25],
+        [0.25, 0.25000000000000006],
+        [0.24999999999999994, 0.25],
+        [2.7755575615628914e-17, 0.35355339059327373],
+        [2.7755575615628914e-17, 0.35355339059327373],
+        [-0.35355339059327373, 2.7755575615628914e-17],
+        [-0.3535533905932736, 2.7755575615628914e-17]
+      ]
+    },
+    {
+      "id": "מ-entangled",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[2];\ncx q[2], q[0];\nx q[1];\ns q[0];\nrz(pi/2) q[0];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [-0.0, 0.0],
+        [0.5000000000000001, -0.5],
+        [-0.0, 0.0],
+        [0.0, 0.0],
+        [-0.0, 0.0],
+        [0.0, 0.0],
+        [-0.4999999999999999, 0.5]
+      ]
+    },
+    {
+      "id": "נ-zero",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\np(pi/4) q[0];\nresult = measure q;",
+      "amplitudes": [
+        [1.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "id": "נ-ones",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nx q[0];\nx q[1];\nx q[2];\np(pi/4) q[1];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.7071067811865476, 0.7071067811865475]
+      ]
+    },
+    {
+      "id": "נ-superposition",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[0];\nh q[1];\nh q[2];\ns q[1];\nt q[2];\np(pi/4) q[2];\nresult = measure q;",
+      "amplitudes": [
+        [0.35355339059327384, 0.0],
+        [0.3535533905932738, 0.0],
+        [0.0, 0.3535533905932738],
+        [0.0, 0.35355339059327373],
+        [2.7755575615628914e-17, 0.35355339059327373],
+        [2.7755575615628914e-17, 0.35355339059327373],
+        [-0.35355339059327373, 2.7755575615628914e-17],
+        [-0.3535533905932736, 2.7755575615628914e-17]
+      ]
+    },
+    {
+      "id": "נ-entangled",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[2];\ncx q[2], q[0];\nx q[1];\ns q[0];\np(pi/4) q[0];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [-0.0, 0.0],
+        [0.7071067811865476, 0.0],
+        [-0.0, 0.0],
+        [0.0, 0.0],
+        [-0.0, 0.0],
+        [0.0, 0.0],
+        [-0.4999999999999999, 0.5]
+      ]
+    },
+    {
+      "id": "ס-zero",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\ncx q[0], q[1];\nresult = measure q;",
+      "amplitudes": [
+        [1.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "id": "ס-ones",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nx q[0];\nx q[1];\nx q[2];\ncx q[1], q[2];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [1.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "id": "ס-superposition",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[0];\nh q[1];\nh q[2];\ns q[1];\nt q[2];\ncx q[2], q[0];\nresult = measure q;",
+      "amplitudes": [
+        [0.35355339059327384, 0.0],
+        [0.3535533905932738, 0.0],
+        [0.0, 0.3535533905932738],
+        [0.0, 0.35355339059327373],
+        [0.24999999999999994, 0.24999999999999994],
+        [0.25, 0.25],
+        [-0.24999999999999992, 0.24999999999999992],
+        [-0.24999999999999994, 0.24999999999999994]
+      ]
+    },
+    {
+      "id": "ס-entangled",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[2];\ncx q[2], q[0];\nx q[1];\ns q[0];\ncx q[0], q[1];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [-0.0, 0.0],
+        [0.7071067811865476, 0.0],
+        [-0.0, 0.0],
+        [0.0, 0.0],
+        [-0.0, 0.7071067811865475],
+        [0.0, 0.0],
+        [-0.0, 0.0]
+      ]
+    },
+    {
+      "id": "ע-zero",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\ncy q[0], q[1];\nresult = measure q;",
+      "amplitudes": [
+        [1.0, 0.0],
+        [0.0, -0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, -0.0],
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "id": "ע-ones",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nx q[0];\nx q[1];\nx q[2];\ncy q[1], q[2];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, -0.0],
+        [0.0, -1.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "id": "ע-superposition",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[0];\nh q[1];\nh q[2];\ns q[1];\nt q[2];\ncy q[2], q[0];\nresult = measure q;",
+      "amplitudes": [
+        [0.35355339059327384, 0.0],
+        [0.3535533905932738, 0.0],
+        [0.0, 0.3535533905932738],
+        [0.0, 0.35355339059327373],
+        [0.24999999999999994, -0.24999999999999994],
+        [-0.25, 0.25],
+        [0.24999999999999992, 0.24999999999999992],
+        [-0.24999999999999994, -0.24999999999999994]
+      ]
+    },
+    {
+      "id": "ע-entangled",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[2];\ncx q[2], q[0];\nx q[1];\ns q[0];\ncy q[0], q[1];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.7071067811865476, 0.0],
+        [-0.0, 0.0],
+        [0.0, 0.0],
+        [0.7071067811865475, 0.0],
+        [0.0, 0.0],
+        [-0.0, 0.0]
+      ]
+    },
+    {
+      "id": "פ-zero",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\ncz q[0], q[1];\nresult = measure q;",
+      "amplitudes": [
+        [1.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [-0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [-0.0, 0.0]
+      ]
+    },
+    {
+      "id": "פ-ones",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nx q[0];\nx q[1];\nx q[2];\ncz q[1], q[2];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [-0.0, 0.0],
+        [-1.0, 0.0]
+      ]
+    },
+    {
+      "id": "פ-superposition",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[0];\nh q[1];\nh q[2];\ns q[1];\nt q[2];\ncz q[2], q[0];\nresult = measure q;",
+      "amplitudes": [
+        [0.35355339059327384, 0.0],
+        [0.3535533905932738, 0.0],
+        [0.0, 0.3535533905932738],
+        [0.0, 0.35355339059327373],
+        [0.25, 0.25],
+        [-0.24999999999999994, -0.24999999999999994],
+        [-0.24999999999999994, 0.24999999999999994],
+        [0.24999999999999992, -0.24999999999999992]
+      ]
+    },
+    {
+      "id": "פ-entangled",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[2];\ncx q[2], q[0];\nx q[1];\ns q[0];\ncz q[0], q[1];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [-0.0, 0.0],
+        [0.7071067811865476, 0.0],
+        [0.0, -0.0],
+        [0.0, 0.0],
+        [-0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, -0.7071067811865475]
+      ]
+    },
+    {
+      "id": "צ-zero",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\ncp(pi/2) q[0], q[1];\nresult = measure q;",
+      "amplitudes": [
+        [1.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "id": "צ-ones",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nx q[0];\nx q[1];\nx q[2];\ncp(pi/2) q[1], q[2];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [6.123233995736766e-17, 1.0]
+      ]
+    },
+    {
+      "id": "צ-superposition",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[0];\nh q[1];\nh q[2];\ns q[1];\nt q[2];\ncp(pi/2) q[2], q[0];\nresult = measure q;",
+      "amplitudes": [
+        [0.35355339059327384, 0.0],
+        [0.3535533905932738, 0.0],
+        [0.0, 0.3535533905932738],
+        [0.0, 0.35355339059327373],
+        [0.25, 0.25],
+        [-0.24999999999999992, 0.24999999999999997],
+        [-0.24999999999999994, 0.24999999999999994],
+        [-0.24999999999999994, -0.2499999999999999]
+      ]
+    },
+    {
+      "id": "צ-entangled",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[2];\ncx q[2], q[0];\nx q[1];\ns q[0];\ncp(pi/2) q[0], q[1];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [-0.0, 0.0],
+        [0.7071067811865476, 0.0],
+        [-0.0, 0.0],
+        [0.0, 0.0],
+        [-0.0, 0.0],
+        [0.0, 0.0],
+        [-0.7071067811865475, 4.329780281177466e-17]
+      ]
+    },
+    {
+      "id": "ק-zero",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\ncrx(pi/2) q[0], q[1];\nresult = measure q;",
+      "amplitudes": [
+        [1.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "id": "ק-ones",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nx q[0];\nx q[1];\nx q[2];\ncrx(pi/2) q[1], q[2];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, -0.7071067811865475],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.7071067811865476, 0.0]
+      ]
+    },
+    {
+      "id": "ק-superposition",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[0];\nh q[1];\nh q[2];\ns q[1];\nt q[2];\ncrx(pi/2) q[2], q[0];\nresult = measure q;",
+      "amplitudes": [
+        [0.35355339059327384, 0.0],
+        [0.3535533905932738, 0.0],
+        [0.0, 0.3535533905932738],
+        [0.0, 0.35355339059327373],
+        [0.35355339059327373, 5.551115123125783e-17],
+        [0.35355339059327373, 0.0],
+        [-5.551115123125783e-17, 0.3535533905932737],
+        [0.0, 0.3535533905932737]
+      ]
+    },
+    {
+      "id": "ק-entangled",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[2];\ncx q[2], q[0];\nx q[1];\ns q[0];\ncrx(pi/2) q[0], q[1];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.7071067811865476, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.4999999999999999, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.5]
+      ]
+    },
+    {
+      "id": "ר-zero",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\ncry(pi/2) q[0], q[1];\nresult = measure q;",
+      "amplitudes": [
+        [1.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "id": "ר-ones",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nx q[0];\nx q[1];\nx q[2];\ncry(pi/2) q[1], q[2];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [-0.7071067811865475, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.7071067811865476, 0.0]
+      ]
+    },
+    {
+      "id": "ר-superposition",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[0];\nh q[1];\nh q[2];\ns q[1];\nt q[2];\ncry(pi/2) q[2], q[0];\nresult = measure q;",
+      "amplitudes": [
+        [0.35355339059327384, 0.0],
+        [0.3535533905932738, 0.0],
+        [0.0, 0.3535533905932738],
+        [0.0, 0.35355339059327373],
+        [5.551115123125783e-17, 5.551115123125783e-17],
+        [0.35355339059327373, 0.35355339059327373],
+        [-5.551115123125783e-17, 5.551115123125783e-17],
+        [-0.3535533905932737, 0.3535533905932737]
+      ]
+    },
+    {
+      "id": "ר-entangled",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[2];\ncx q[2], q[0];\nx q[1];\ns q[0];\ncry(pi/2) q[0], q[1];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.7071067811865476, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, -0.4999999999999999],
+        [0.0, 0.0],
+        [0.0, 0.5]
+      ]
+    },
+    {
+      "id": "ש-zero",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nswap q[0], q[1];\nresult = measure q;",
+      "amplitudes": [
+        [1.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "id": "ש-ones",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nx q[0];\nx q[1];\nx q[2];\nswap q[1], q[2];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [1.0, 0.0]
+      ]
+    },
+    {
+      "id": "ש-superposition",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[0];\nh q[1];\nh q[2];\ns q[1];\nt q[2];\nswap q[2], q[0];\nresult = measure q;",
+      "amplitudes": [
+        [0.35355339059327384, 0.0],
+        [0.25, 0.25],
+        [0.0, 0.3535533905932738],
+        [-0.24999999999999994, 0.24999999999999994],
+        [0.3535533905932738, 0.0],
+        [0.24999999999999994, 0.24999999999999994],
+        [0.0, 0.35355339059327373],
+        [-0.24999999999999992, 0.24999999999999992]
+      ]
+    },
+    {
+      "id": "ש-entangled",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[2];\ncx q[2], q[0];\nx q[1];\ns q[0];\nswap q[0], q[1];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [0.7071067811865476, 0.0],
+        [-0.0, 0.0],
+        [-0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [-0.0, 0.0],
+        [-0.0, 0.7071067811865475]
+      ]
+    },
+    {
+      "id": "ת-zero",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nccx q[0], q[1], q[2];\nresult = measure q;",
+      "amplitudes": [
+        [1.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "id": "ת-ones",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nx q[0];\nx q[1];\nx q[2];\nccx q[1], q[2], q[0];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [1.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "id": "ת-superposition",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[0];\nh q[1];\nh q[2];\ns q[1];\nt q[2];\nccx q[2], q[0], q[1];\nresult = measure q;",
+      "amplitudes": [
+        [0.35355339059327384, 0.0],
+        [0.3535533905932738, 0.0],
+        [0.0, 0.3535533905932738],
+        [0.0, 0.35355339059327373],
+        [0.25, 0.25],
+        [-0.24999999999999992, 0.24999999999999992],
+        [-0.24999999999999994, 0.24999999999999994],
+        [0.24999999999999994, 0.24999999999999994]
+      ]
+    },
+    {
+      "id": "ת-entangled",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[2];\ncx q[2], q[0];\nx q[1];\ns q[0];\nccx q[0], q[1], q[2];\nresult = measure q;",
+      "amplitudes": [
+        [0.0, 0.0],
+        [-0.0, 0.0],
+        [0.7071067811865476, 0.0],
+        [-0.0, 0.7071067811865475],
+        [0.0, 0.0],
+        [-0.0, 0.0],
+        [0.0, 0.0],
+        [-0.0, 0.0]
+      ]
+    },
+    {
+      "id": "source-אור",
+      "source": "אור",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\np(0) q[0];\ns q[1];\ncry(pi/2) q[2], q[0];\nresult = measure q;",
+      "amplitudes": [
+        [1.0, 0.0],
+        [0.0, 0.0],
+        [-0.0, 0.0],
+        [-0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "id": "source-שלום",
+      "source": "שלום",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nswap q[0], q[1];\nry(pi/2) q[1];\ns q[2];\nrz(pi/2) q[0];\nresult = measure q;",
+      "amplitudes": [
+        [0.5000000000000001, -0.5],
+        [0.0, 0.0],
+        [0.5, -0.4999999999999999],
+        [0.0, 0.0],
+        [-0.0, 0.0],
+        [-0.0, 0.0],
+        [-0.0, 0.0],
+        [-0.0, 0.0]
+      ]
+    },
+    {
+      "id": "source-בראשית",
+      "source": "בראשית",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nx q[0];\ncry(pi/2) q[1], q[2];\np(0) q[2];\nswap q[0], q[1];\nsx q[1];\nccx q[2], q[0], q[1];\nresult = measure q;",
+      "amplitudes": [
+        [0.5, -0.5],
+        [0.0, 0.0],
+        [0.5, 0.5],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "id": "source-אמת",
+      "source": "אמת",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\np(0) q[0];\nrz(pi/2) q[1];\nccx q[2], q[0], q[1];\nresult = measure q;",
+      "amplitudes": [
+        [0.7071067811865476, -0.7071067811865475],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "id": "source-אחד",
+      "source": "אחד",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\np(0) q[0];\nt q[1];\nz q[2];\nresult = measure q;",
+      "amplitudes": [
+        [1.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [-0.0, 0.0],
+        [-0.0, 0.0],
+        [-0.0, 0.0],
+        [-0.0, 0.0]
+      ]
+    },
+    {
+      "id": "source-חיים",
+      "source": "חיים",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nt q[0];\nsx q[1];\nsx q[2];\nrz(pi/2) q[0];\nresult = measure q;",
+      "amplitudes": [
+        [0.35355339059327373, 0.35355339059327373],
+        [0.0, 0.0],
+        [0.35355339059327373, -0.35355339059327373],
+        [0.0, 0.0],
+        [0.35355339059327373, -0.35355339059327373],
+        [0.0, 0.0],
+        [-0.35355339059327373, -0.35355339059327373],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "id": "source-דעת",
+      "source": "דעת",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nz q[0];\ncy q[1], q[2];\nccx q[2], q[0], q[1];\nresult = measure q;",
+      "amplitudes": [
+        [1.0, 0.0],
+        [-0.0, 0.0],
+        [0.0, -0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [-0.0, 0.0],
+        [0.0, 0.0],
+        [-0.0, 0.0]
+      ]
+    },
+    {
+      "id": "source-מלכות",
+      "source": "מלכות",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nrz(pi/2) q[0];\nry(pi/2) q[1];\nrx(pi/2) q[2];\ns q[0];\nccx q[1], q[2], q[0];\nresult = measure q;",
+      "amplitudes": [
+        [0.35355339059327384, -0.3535533905932738],
+        [0.0, 0.0],
+        [0.3535533905932738, -0.35355339059327373],
+        [0.0, 0.0],
+        [-0.35355339059327373, -0.3535533905932738],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [-0.3535533905932737, -0.35355339059327373]
+      ]
+    },
+    {
+      "id": "source-האאס",
+      "source": "האאס",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\nh q[0];\np(0) q[1];\np(0) q[2];\ncx q[0], q[1];\nresult = measure q;",
+      "amplitudes": [
+        [0.7071067811865476, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.7071067811865475, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "id": "source-אבגדהוזחטיכלמנסעפצקרשת",
+      "source": "אבגדהוזחטיכלמנסעפצקרשת",
+      "qasm": "OPENQASM 3.1;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit[3] result;\np(0) q[0];\nx q[1];\ny q[2];\nz q[0];\nh q[1];\ns q[2];\nsdg q[0];\nt q[1];\ntdg q[2];\nsx q[0];\nrx(pi/2) q[1];\nry(pi/2) q[2];\nrz(pi/2) q[0];\np(pi/4) q[1];\ncx q[2], q[0];\ncy q[0], q[1];\ncz q[1], q[2];\ncp(pi/2) q[2], q[0];\ncrx(pi/2) q[0], q[1];\ncry(pi/2) q[1], q[2];\nswap q[2], q[0];\nccx q[0], q[1], q[2];\nresult = measure q;",
+      "amplitudes": [
+        [0.17677669529663684, 0.07322330470336305],
+        [-0.17677669529663687, -0.07322330470336305],
+        [5.551115123125783e-17, -5.551115123125783e-17],
+        [0.1767766952966369, 0.1767766952966367],
+        [-0.1767766952966368, 0.17677669529663687],
+        [0.07322330470336319, 0.42677669529663687],
+        [-0.073223304703363, 0.42677669529663675],
+        [-0.25000000000000006, -0.6035533905932735]
+      ]
+    }
+  ]
+}
