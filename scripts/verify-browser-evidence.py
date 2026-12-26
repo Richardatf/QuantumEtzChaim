@@ -20,7 +20,19 @@ PROFILES = {
     "ivritcode-openqasm-0.2": ("3.1", "v0.2"),
 }
 
+# Exactly the ECMAScript WhiteSpace and LineTerminator sets used by String.trim().
+# Python str.strip() differs for U+0085, U+001C–U+001F and U+FEFF.
+LOCAL_SOURCE_MAX_UTF16 = 8192
+LOCAL_EDGE_WHITESPACE = (
+    "\u0009\u000a\u000b\u000c\u000d\u0020\u00a0\u1680"
+    "\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a"
+    "\u2028\u2029\u202f\u205f\u3000\ufeff"
+)
+
 def compile_expected(source, qubits, version, profile_id, by_letter):
+    if not isinstance(source, str) or len(source.encode("utf-16-le", errors="surrogatepass")) // 2 > LOCAL_SOURCE_MAX_UTF16:
+        raise ValueError("Source exceeds the 8192 UTF-16 unit local evidence limit")
+    source = source.strip(LOCAL_EDGE_WHITESPACE)
     normalized = unicodedata.normalize(
         "NFC",
         re.sub(r"[\u0591-\u05c7]", "", unicodedata.normalize("NFD", source)).translate(str.maketrans("ךםןףץ", "כמנפצ")),

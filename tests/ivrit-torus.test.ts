@@ -5,6 +5,7 @@ import {
   pairs,
   parse,
   simulate,
+  simulateCommands,
   scanPhase,
 } from "../src/ivrit-torus";
 const ideal = () => ({
@@ -96,5 +97,45 @@ describe("Ivrit Torus independent classical optical profile", () => {
     );
     expect(() => scanPhase(181, "A")).toThrow();
     expect(() => parse("א ֶ", defaultOptions().addresses)).toThrow();
+  });
+  it("preserves Shin and Sin dots without changing optical output or address", () => {
+    const a = simulate("שּ֖", ideal()).steps[0]!;
+    const b = simulate("שּׁ֖", ideal()).steps[0]!;
+    const c = simulate("שּׂ֖", ideal()).steps[0]!;
+    expect(b.command.token).toContain("ׁ");
+    expect(c.command.token).toContain("ׂ");
+    expect(b.command.address).toBe(a.command.address);
+    expect(c.command.address).toBe(a.command.address);
+    expect(b.outputShort).toBe(a.outputShort);
+    expect(c.outputLong).toBe(a.outputLong);
+    expect(() => parse("שׁׂ", ideal().addresses)).toThrow();
+    expect(() => parse("שׁ", ideal().addresses, false)).toThrow();
+  });
+  it("rejects sparse calibration even for an unused address", () => {
+    const addresses = defaultOptions().addresses;
+    delete addresses[21];
+    const options = { ...ideal(), addresses };
+    const commands = parse("אּ", ideal().addresses);
+    expect(() => parse("אּ", addresses)).toThrow("22 coupling settings");
+    expect(() => simulate("אּ", options)).toThrow("22 coupling settings");
+    expect(() => simulateCommands(commands, options)).toThrow(
+      "22 coupling settings",
+    );
+  });
+  it("replays every preview candidate and selects only the best tested classical power", () => {
+    for (const bias of [-180, -137.5, -90, 0, 24.5, 90, 180]) {
+      for (const port of ["A", "B"] as const) {
+        const scan = scanPhase(bias, port);
+        expect(scan.candidates).toHaveLength(6);
+        expect(scan.options.phaseBiasDegrees).toBe(bias);
+        for (const c of scan.candidates) {
+          const final = simulate(c.source, scan.options).steps[1]!;
+          expect(c.power).toBe(
+            port === "A" ? final.outputShort : final.outputLong,
+          );
+          expect(scan.best.power + 1e-12).toBeGreaterThanOrEqual(c.power);
+        }
+      }
+    }
   });
 });

@@ -13,7 +13,7 @@
   <body>
     <header>
       <a href="./index.html" class="brand">QUANTUM ETZ CHAIM</a
-      ><span>EXPERIMENTAL PHOTONIC LAB · 0.1</span>
+      ><span>EXPERIMENTAL PHOTONIC LAB · 0.2</span>
     </header>
     <main>
       <section class="intro">
@@ -34,6 +34,28 @@
       <div class="workspace">
         <section class="panel controls">
           <h2>01 · Control sequence</h2>
+          <section
+            class="handoff-preview"
+            id="handoffPanel"
+            hidden
+            aria-label="Incoming optical source"
+          >
+            <h3>Incoming IvritCode source</h3>
+            <p id="handoffStatus" role="status"></p>
+            <p
+              lang="he"
+              dir="rtl"
+              id="handoffSource"
+              class="handoff-source"
+            ></p>
+            <button id="loadHandoff">Load source into editor</button>
+            <button id="dismissHandoff">Dismiss</button>
+            <p class="muted">
+              This is source text only. Loading replaces the lab editor, not
+              your IvritCode program or Passport. Run simulation separately when
+              you are ready.
+            </p>
+          </section>
           <label for="program">Hebrew program · right to left</label
           ><textarea
             id="program"
@@ -42,6 +64,59 @@
             dir="rtl"
             maxlength="1024"
           ></textarea>
+          <details class="torus-keyboard" open>
+            <summary>Hebrew keyboard · מקלדת עברית</summary>
+            <p class="muted">
+              Tap letters to type at the cursor. Marks apply to the preceding
+              letter; selecting another mark of the same kind replaces it. Only
+              marks supported by the optical profile are shown.
+            </p>
+            <div
+              role="group"
+              aria-label="Hebrew letters"
+              id="keyboardLetters"
+              class="keyboard-grid"
+              dir="rtl"
+            ></div>
+            <p class="keyboard-title">Niqqud · phase</p>
+            <div
+              role="group"
+              aria-label="Niqqud controls"
+              id="keyboardVowels"
+              class="keyboard-grid mark-grid"
+              dir="rtl"
+            ></div>
+            <p class="keyboard-title">Dagesh, Shin and Sin</p>
+            <div
+              class="keyboard-actions"
+              id="keyboardOrthography"
+              role="group"
+              aria-label="Dagesh, Shin and Sin controls"
+            ></div>
+            <p class="muted">
+              Dagesh selects balanced coupling in this optical profile. Shin and
+              Sin dots preserve spelling and do not change the optical address.
+            </p>
+            <p class="keyboard-title">Cantillation · optical timing</p>
+            <div
+              role="group"
+              aria-label="Cantillation controls"
+              id="keyboardTiming"
+              class="keyboard-actions"
+            ></div>
+            <div
+              role="group"
+              aria-label="Keyboard editing"
+              id="keyboardEdit"
+              class="keyboard-actions"
+            ></div>
+            <p
+              id="keyboardStatus"
+              class="muted"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </details>
           <div class="presets">
             <button data-preset="zero">Interference 0°</button
             ><button data-preset="pi">Interference 180°</button
@@ -318,9 +393,10 @@
         <h2>04 · Find the bright port</h2>
         <p>
           Simulate drift in the long arm. Scan the distinct available vowel
-          phase settings, measure detector power, and choose the brightest
-          tested setting. This is a finite classical measurement-feedback
-          demonstration, not a physical servo.
+          phase settings, compare simulated detector power, and identify the
+          best tested setting. Previewing does not change the editor or any
+          current evidence. This is a finite classical feedback demonstration,
+          not a physical measurement or servo.
         </p>
         <div class="two">
           <label
@@ -338,8 +414,108 @@
             </select></label
           >
         </div>
-        <button id="scan">Scan &amp; load best program</button>
+        <button id="scan">Preview simulated phase scan</button>
+        <button id="loadScan" disabled>Load best setting as draft</button>
         <div id="scanResult" role="status" aria-live="polite"></div>
+        <div id="scanDetails" hidden>
+          <p class="muted">Proposed source (not applied):</p>
+          <p id="scanBestSource" lang="he" dir="rtl" class="packet-mono"></p>
+          <p class="muted">
+            Tested vowel phase · phase angle · simulated power at selected port
+          </p>
+          <ol
+            id="scanCandidates"
+            class="scan-candidates"
+            aria-label="Simulated phase-scan comparisons"
+          ></ol>
+        </div>
+      </section>
+      <section class="panel trace" id="controller-packet">
+        <div class="eyebrow">CONTROLLER COMPILER · PORTABLE BINARY</div>
+        <h2>05 · Compile Hebrew to controller bytes</h2>
+        <p>
+          Compile the editor's current Hebrew source into two bytes per optical
+          command. An independent decoder checks every numeric control. The
+          packet binds the source, adjustable address table, timing, loss,
+          configuration and payload. You may replay it in the classical
+          simulator; no device or laser is connected.
+        </p>
+        <div class="packet-actions">
+          <button id="compilePacket" class="primary">
+            Compile controller packet
+          </button>
+          <label for="importPacket">Inspect a saved packet (JSON)</label>
+          <input
+            id="importPacket"
+            type="file"
+            accept=".json,application/json"
+          />
+          <button id="replayPacket" disabled>
+            Verify exact optical replay
+          </button>
+          <button id="downloadPacket" disabled>Export packet JSON</button>
+          <button id="downloadBinary" disabled>Export raw binary</button>
+        </div>
+        <p id="packetStatus" role="status" aria-live="polite"></p>
+        <div class="packet-actions">
+          <label for="compareBinary">Compare companion binary (.bin)</label>
+          <input
+            id="compareBinary"
+            type="file"
+            accept=".bin,application/octet-stream"
+            disabled
+            aria-describedby="binaryComparisonHelp"
+          />
+        </div>
+        <p class="muted" id="binaryComparisonHelp">
+          Compile or inspect a verified JSON packet first. Compare its companion
+          file byte for byte without executing the model or changing the editor.
+        </p>
+        <p id="binaryComparisonStatus" role="status" aria-live="polite"></p>
+        <div class="packet-display">
+          <div>
+            <strong>Source snapshot</strong>
+            <p id="packetSource" lang="he" dir="rtl">—</p>
+          </div>
+          <div>
+            <strong>16-bit little-endian words (hex)</strong>
+            <pre id="packetHex">—</pre>
+          </div>
+          <div>
+            <strong>SHA-256 integrity fingerprint</strong>
+            <p id="packetDigest" class="packet-mono">—</p>
+          </div>
+        </div>
+        <details id="packetConfiguration" hidden>
+          <summary>Inspect verified packet configuration</summary>
+          <p class="muted">
+            Read-only snapshot from the verified JSON packet, separate from the
+            current editor. Fractions range from 0 to 1, delays are bins, and
+            phase bias is in degrees. Values below retain their JSON numeric
+            representation.
+          </p>
+          <dl id="packetParameters" class="packet-parameters"></dl>
+          <table class="packet-config-table">
+            <caption>
+              Address coupling table (0-based instruction addresses)
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Address</th>
+                <th scope="col">Letter</th>
+                <th scope="col">Coupling fraction</th>
+              </tr>
+            </thead>
+            <tbody id="packetAddresses"></tbody>
+          </table>
+        </details>
+        <p class="muted">
+          The raw binary is only the instruction payload, so retain the JSON
+          packet for its configuration. SHA-256 detects unintentional
+          alteration; it is not a digital signature or proof of hardware
+          provenance. Shin and Sin dots are retained in source, not physical
+          instructions.
+        </p>
       </section>
       <section class="panel explanation">
         <h2>How the model works</h2>
@@ -370,7 +546,7 @@
         </p>
       </section>
     </main>
-    <footer>IVRIT TORUS · EXPERIMENTAL PROFILE 0.1 · QUANTUM ETZ CHAIM</footer>
+    <footer>IVRIT TORUS · EXPERIMENTAL PROFILE 0.2 · QUANTUM ETZ CHAIM</footer>
     <script type="module" src="./src/ivrit-torus-ui.ts"></script>
   </body>
 </html>

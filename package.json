@@ -9,6 +9,7 @@
     "build": "tsc --noEmit && vite build && node scripts/verify-published-links.mjs",
     "format:check": "prettier --check .",
     "test": "vitest run tests",
+    "benchmark:torus": "node --experimental-strip-types scripts/torus-controller-benchmark.mjs",
     "bridge:check": "vitest run tests/ivritcode-machine-bridge.test.ts",
     "golden:check": "vitest run tests/golden-traces.test.ts",
     "golden:update": "cross-env UPDATE_GOLDENS=1 vitest run tests/golden-traces.test.ts",

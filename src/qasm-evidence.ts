@@ -3,10 +3,32 @@ import {
   IVRIT_OPENQASM_PROFILE_31,
   normalizeIvritSource,
   compileIvritToOpenQasmVersion,
+  type OpenQasmVersion,
 } from "./openqasm.js";
 import { simulateProjection, projectionVersion } from "./qasm-simulator.js";
 
 type Simulation = ReturnType<typeof simulateProjection>;
+
+/** The same raw-source limit applies on compilation for the lab, export and replay. */
+export const MAX_SIMULATION_SOURCE_LENGTH = 8192;
+export function assertReplayableSimulationSource(source: string): void {
+  if (source.length > MAX_SIMULATION_SOURCE_LENGTH)
+    throw new Error(
+      "Source exceeds the 8,192-character local evidence limit. Shorten the original pointed text before running.",
+    );
+}
+
+/** Local editor preprocessing only: bound the original input first, then
+ * remove surrounding whitespace for the existing frozen projection.
+ * The original editor source remains in the evidence record. */
+export function compileLocalSimulationSource(
+  source: string,
+  version: OpenQasmVersion,
+  qubitCount = 3,
+): string {
+  assertReplayableSimulationSource(source);
+  return compileIvritToOpenQasmVersion(source.trim(), version, qubitCount);
+}
 
 export async function sha256Text(source: string): Promise<string> {
   const digest = await globalThis.crypto.subtle.digest(
@@ -26,9 +48,7 @@ export async function createSimulationEvidence(
   result: Simulation,
 ) {
   const version = projectionVersion(qasm);
-  if (
-    compileIvritToOpenQasmVersion(source, version, result.qubitCount) !== qasm
-  )
+  if (compileLocalSimulationSource(source, version, result.qubitCount) !== qasm)
     throw new Error("Source and compiled projection do not match");
   const replay = simulateProjection(qasm, result.shots, result.seed);
   if (JSON.stringify(replay) !== JSON.stringify(result))
@@ -39,7 +59,7 @@ export async function createSimulationEvidence(
     profile:
       version === "3.0" ? IVRIT_OPENQASM_PROFILE_30 : IVRIT_OPENQASM_PROFILE_31,
     source,
-    normalizedSource: normalizeIvritSource(source),
+    normalizedSource: normalizeIvritSource(source.trim()),
     qasm,
     qasmSha256: await sha256Text(qasm),
     simulation: result,
@@ -138,7 +158,7 @@ export async function replaySavedSimulationEvidence(input: unknown) {
     throw new Error("Only local classical evidence can be replayed");
   if (
     typeof input.source !== "string" ||
-    input.source.length > 8192 ||
+    input.source.length > MAX_SIMULATION_SOURCE_LENGTH ||
     typeof input.qasm !== "string" ||
     input.qasm.length > 200_000 ||
     !isRecord(input.simulation)

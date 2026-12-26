@@ -38,6 +38,23 @@ class ProviderPreparationTests(unittest.TestCase):
                 self.assertEqual(template["backend"],"")
                 self.assertEqual(template["jobId"],"")
 
+    def test_original_source_whitespace_boundary_matches_browser(self):
+        for version in ("3.0", "3.1"):
+            with self.subTest(version=version):
+                e=json.loads((root/f"tests/fixtures/browser-export-{version}.json").read_bytes())
+                source=e["source"]
+                e["source"]="\ufeff  "+source+"\u00a0\t"
+                self.assertFalse(module.verifier.validate_bytes(json.dumps(e).encode())["hardwareExecution"])
+                e["source"]=" "*(8192-len(source))+source
+                self.assertFalse(module.verifier.validate_bytes(json.dumps(e).encode())["hardwareExecution"])
+                e["source"]=" "+e["source"]
+                with self.assertRaisesRegex(ValueError,"8192"):
+                    module.verifier.validate_bytes(json.dumps(e).encode())
+                for edge in ("\u0085", "\u001c"):
+                    e["source"]=edge+source
+                    with self.assertRaises(ValueError):
+                        module.verifier.validate_bytes(json.dumps(e).encode())
+
     def test_tampering_and_unsupported_shots_rejected_without_output(self):
         evidence=json.loads(self.evidence.read_bytes())
         evidence["source"]="אור"
