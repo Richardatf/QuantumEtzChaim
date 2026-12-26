@@ -3,6 +3,7 @@ import {
   projectionVersion,
   parseSamplingSettings,
 } from "./qasm-simulator.js";
+import { circuitPage } from "./qasm-circuit-pages.js";
 import {
   createSimulationEvidence,
   compareProvidedMeasurements,
@@ -148,6 +149,8 @@ export function clearSimulation() {
   measurementSequence++;
   evidenceStatus("");
   document.querySelector("#qasm-measurement-comparison")?.replaceChildren();
+  document.querySelector("#qasm-circuit")?.replaceChildren();
+  document.querySelector("#qasm-circuit-pages")?.replaceChildren();
   const panel = document.querySelector<HTMLElement>("#qasm-simulation");
   if (panel) panel.hidden = true;
   const status = document.querySelector<HTMLElement>("#qasm-sim-status");
@@ -197,26 +200,65 @@ export function renderSimulation(
       row.append(basis, chance, chart, count);
       histogram.append(row);
     }
-    circuit.replaceChildren();
-    const table = document.createElement("table");
-    const caption = document.createElement("caption");
-    caption.textContent = `Circuit steps, first ${Math.min(24, result.gates.length)} of ${result.gates.length} (left operands control; final operand targets, except SWAP)`;
-    table.append(caption);
-    const head = table.createTHead().insertRow();
-    for (const label of [
-      "Step",
-      "Gate",
-      ...Array.from({ length: result.qubitCount }, (_, i) => `q[${i}]`),
-    ]) {
-      const th = document.createElement("th");
-      th.scope = "col";
-      th.textContent = label;
-      head.append(th);
-    }
-    const body = table.createTBody();
-    result.gates.slice(0, 24).forEach(({ operation, operands }, i) => {
+    renderCircuitPages(circuit, result);
+    status.textContent = `Local ideal simulation complete · ${result.qubitCount} qubits · ${result.gates.length} gates · ${result.shots} seeded classical samples (seed ${result.seed}). Not quantum-hardware execution.`;
+    currentRun = { source, qasm, result };
+    panel.hidden = false;
+  } catch (error) {
+    status.textContent = `Simulation rejected: ${error instanceof Error ? error.message : String(error)}`;
+  }
+}
+
+function renderCircuitPages(
+  circuit: HTMLElement,
+  result: ReturnType<typeof simulateProjection>,
+) {
+  const controls = document.querySelector<HTMLElement>("#qasm-circuit-pages");
+  if (!controls) return;
+  circuit.replaceChildren();
+  controls.replaceChildren();
+  const table = document.createElement("table");
+  const caption = table.createCaption();
+  const head = table.createTHead().insertRow();
+  for (const label of [
+    "Step",
+    "Gate",
+    ...Array.from({ length: result.qubitCount }, (_, i) => `q[${i}]`),
+  ]) {
+    const th = document.createElement("th");
+    th.scope = "col";
+    th.textContent = label;
+    head.append(th);
+  }
+  const body = table.createTBody();
+  circuit.append(table);
+  const pageSelect = document.createElement("select");
+  pageSelect.id = "qasm-circuit-page";
+  pageSelect.setAttribute("aria-controls", "qasm-circuit");
+  const label = document.createElement("label");
+  label.htmlFor = pageSelect.id;
+  label.textContent = "Circuit steps";
+  const status = document.createElement("output");
+  status.setAttribute("aria-live", "polite");
+  const first = circuitPage(result.gates, 0);
+  for (let page = 0; page < first.pageCount; page++) {
+    const window = circuitPage(result.gates, page);
+    const option = document.createElement("option");
+    option.value = String(page);
+    option.textContent = `${window.start + 1}–${window.end}`;
+    pageSelect.append(option);
+  }
+  function showPage(page: number) {
+    const window = circuitPage(result.gates, page);
+    caption.textContent = `Circuit steps ${window.start + 1}–${window.end} of ${window.total} (left operands control; final operand targets, except SWAP)`;
+    status.textContent = `Page ${page + 1} of ${window.pageCount}`;
+    body.replaceChildren();
+    window.gates.forEach(({ operation, operands }, index) => {
       const row = body.insertRow();
-      row.insertCell().textContent = String(i + 1);
+      const step = document.createElement("th");
+      step.scope = "row";
+      step.textContent = String(window.start + index + 1);
+      row.append(step);
       row.insertCell().textContent = operation;
       for (let j = 0; j < result.qubitCount; j++) {
         const cell = row.insertCell();
@@ -232,13 +274,12 @@ export function renderSimulation(
         if (operand !== -1) cell.classList.add("qasm-gate-cell");
       }
     });
-    circuit.append(table);
-    status.textContent = `Local ideal simulation complete · ${result.qubitCount} qubits · ${result.gates.length} gates · ${result.shots} seeded classical samples (seed ${result.seed}). Not quantum-hardware execution.`;
-    currentRun = { source, qasm, result };
-    panel.hidden = false;
-  } catch (error) {
-    status.textContent = `Simulation rejected: ${error instanceof Error ? error.message : String(error)}`;
   }
+  pageSelect.addEventListener("change", () =>
+    showPage(Number(pageSelect.value)),
+  );
+  if (first.pageCount > 1) controls.append(label, pageSelect, status);
+  showPage(0);
 }
 
 // A separate, explicit local replay: not the active compile/run or hardware

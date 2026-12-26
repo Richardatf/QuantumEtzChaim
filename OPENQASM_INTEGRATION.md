@@ -305,6 +305,16 @@ OMP_NUM_THREADS=1 python -m unittest discover -s tests/python
 
 ### Reopen a saved simulation locally
 
+Local editor evidence retains the exact original entered string, including
+surrounding whitespace. The raw source is bounded to 8,192 UTF-16 code units
+**before** trimming the existing projection input. Surrounding ECMAScript
+whitespace remains in the recorded source; the normalized projection and
+QASM hash use only the trimmed input. The independent Python verifier checks
+the same limit and whitespace set. Existing unpadded evidence still replays.
+This is a local editor preprocessing rule, not a change to the frozen
+IvritCode compiler, canonical mappings, or normalized-instruction limit.
+The QASM hash is not a signature of the original source string.
+
 The optional **Replay saved simulation evidence** panel works even before
 running or loading anything in the active lab. Choose a QEC browser evidence
 JSON (at most 512 KiB); the browser re-emits the declared source/profile,

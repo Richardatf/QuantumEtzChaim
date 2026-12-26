@@ -4,7 +4,7 @@ import {
   MAX_HANDOFF_FILE_BYTES,
   type Handoff,
 } from "./qasm-handoff.js";
-import { compileIvritToOpenQasm } from "./openqasm.js";
+import { compileLocalSimulationSource } from "./qasm-evidence.js";
 
 export function wireQasmHandoff() {
   const details = document.querySelector<HTMLDetailsElement>("#ivritcode");
@@ -60,12 +60,19 @@ export function wireQasmHandoff() {
         ? "Run Passport core format and recorded hashes passed. This is not an independent symbolic-machine replay."
         : "Legacy exchange format passed. A complete trace and its integrity are not supplied.";
     try {
-      compileIvritToOpenQasm(record.source);
+      // A single-line HTML input strips CR/LF on assignment. Never offer a
+      // load action that silently changes the artifact source.
+      if (/[\r\n]/u.test(record.source))
+        throw new Error(
+          "Multiline source cannot be loaded into the single-line QASM editor.",
+        );
+      compileLocalSimulationSource(record.source, "3.0");
       load!.disabled = false;
-    } catch {
+    } catch (error) {
       load!.disabled = true;
       status!.textContent +=
-        " This source is not accepted by the current QASM projection profile.";
+        " This source is not accepted by the current QASM projection profile. " +
+        (error instanceof Error ? error.message : String(error));
     }
   }
 

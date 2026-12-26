@@ -1,5 +1,6 @@
-/** Ivrit Torus photonic controller 0.1 — classical complex-field model, not QASM. */
-export const PROFILE = "ivrit-torus-photonic-0.1";
+/** Ivrit Torus photonic controller 0.2 — classical complex-field model, not QASM. */
+export const PROFILE = "ivrit-torus-photonic-0.2";
+export const LEGACY_PROFILE = "ivrit-torus-photonic-0.1";
 export const LETTERS = Array.from("אבגדהוזחטיכלמנסעפצקרשת");
 const FINALS: Record<string, string> = {
   ך: "כ",
@@ -25,6 +26,8 @@ export const TIMING = [
   { mark: "\u0596", name: "Tipcha · release", tap: 1 },
 ] as const;
 export const DAGESH = "\u05BC";
+export const SHIN_DOT = "\u05C1";
+export const SIN_DOT = "\u05C2";
 export interface Command {
   token: string;
   letter: string;
@@ -54,12 +57,12 @@ export const defaultOptions = (): Options => ({
 export const pairs = LETTERS.flatMap((a, i) =>
   LETTERS.slice(i + 1).map((b) => a + b),
 );
-export function parse(source: string, addresses: number[]): Command[] {
-  if (
-    addresses.length !== 22 ||
-    addresses.some((x) => !Number.isFinite(x) || x < 0 || x > 1)
-  )
-    throw Error("Expected 22 coupling settings in [0,1].");
+export function parse(
+  source: string,
+  addresses: number[],
+  allowShinSin = true,
+): Command[] {
+  assertAddressSettings(addresses);
   if (source.length > 1024) throw Error("Program too long.");
   const tokens: string[] = [];
   let canAttach = false;
@@ -85,7 +88,8 @@ export function parse(source: string, addresses: number[]): Command[] {
       tap: number | null = null;
     let vowelSeen = false,
       timingSeen = false,
-      dageshSeen = false;
+      dageshSeen = false,
+      shinSinSeen = false;
     for (const mark of marks) {
       const vowel = VOWELS.find((v) => v.mark === mark);
       const timing = TIMING.find((t) => t.mark === mark);
@@ -98,6 +102,14 @@ export function parse(source: string, addresses: number[]): Command[] {
       } else if (mark === DAGESH && !dageshSeen) {
         coupling = 0.5;
         dageshSeen = true;
+      } else if (
+        allowShinSin &&
+        letter === "ש" &&
+        (mark === SHIN_DOT || mark === SIN_DOT) &&
+        !shinSinSeen
+      ) {
+        // Orthography only: both dotted forms address the same Shin state.
+        shinSinSeen = true;
       } else throw Error("Unsupported or repeated mark in " + raw + ".");
     }
     return { token: raw, letter, address, coupling, phase, tap };
@@ -128,7 +140,22 @@ export interface Step {
   cumulativeLoss: number;
   balance: number;
 }
-export function simulate(source: string, options: Options) {
+/** Validate every address, including sparse array holes, even when unused. */
+function assertAddressSettings(addresses: number[]): void {
+  if (
+    !Array.isArray(addresses) ||
+    addresses.length !== LETTERS.length ||
+    LETTERS.some(
+      (_, i) =>
+        !Object.hasOwn(addresses, i) ||
+        !Number.isFinite(addresses[i]) ||
+        addresses[i]! < 0 ||
+        addresses[i]! > 1,
+    )
+  )
+    throw Error("Expected 22 coupling settings in [0,1].");
+}
+export function assertOpticalOptions(options: Options): void {
   for (const delay of [options.shortDelay, options.longDelay]) {
     if (!Number.isInteger(delay) || delay < 1 || delay > 16)
       throw Error("Delay must be 1–16 integer bins.");
@@ -142,7 +169,32 @@ export function simulate(source: string, options: Options) {
     Math.abs(options.phaseBiasDegrees) > 180
   )
     throw Error("Phase bias must be between −180° and 180°.");
-  const commands = parse(source, options.addresses);
+  assertAddressSettings(options.addresses);
+}
+/** Shared representation-neutral optical kernel. Only numeric controls govern light. */
+export function simulateCommands(
+  commands: readonly Command[],
+  options: Options,
+): Step[] {
+  assertOpticalOptions(options);
+  if (
+    !commands.length ||
+    commands.length > 128 ||
+    commands.some(
+      (c) =>
+        !Number.isInteger(c.address) ||
+        c.address < 0 ||
+        c.address >= LETTERS.length ||
+        LETTERS[c.address] !== c.letter ||
+        !Number.isFinite(c.phase) ||
+        !Number.isFinite(c.coupling) ||
+        c.coupling < 0 ||
+        c.coupling > 1 ||
+        (c.tap !== null && (!Number.isFinite(c.tap) || c.tap < 0 || c.tap > 1)),
+    )
+  ) {
+    throw Error("Invalid numeric optical commands.");
+  }
   const short = new Map<number, Field>([[0, [1, 0]]]);
   const long = new Map<number, Field>();
   const energy = (m: Map<number, Field>) =>
@@ -205,11 +257,15 @@ export function simulate(source: string, options: Options) {
       balance: cumulativeOutput + cumulativeLoss + storedShort + storedLong,
     });
   }
+  return steps;
+}
+export function simulate(source: string, options: Options) {
+  const commands = parse(source, options.addresses);
   return {
     profile: PROFILE,
     source,
     options: { ...options, addresses: [...options.addresses] },
-    steps,
+    steps: simulateCommands(commands, options),
   };
 }
 

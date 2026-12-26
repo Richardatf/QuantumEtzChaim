@@ -84,6 +84,14 @@ describe("landing-page Sefirotic navigation", () => {
     expect(landingPage).toContain('aria-controls="primary-nav"');
     expect(landingPage).toContain('id="primary-nav"');
     expect(landingPage).toContain('nav[data-open="true"]');
-    expect(landingPage).toContain('menuToggle.setAttribute("aria-expanded"');
+    expect(landingPage).toContain('menuToggle?.setAttribute("aria-expanded"');
+  });
+  it("excludes collapsed mobile links from focus and restores menu focus on Escape", () => {
+    expect(landingPage).toMatch(
+      /nav \{[\s\S]*?visibility: hidden;[\s\S]*?nav\[data-open="true"\] \{[\s\S]*?visibility: visible;/,
+    );
+    expect(landingPage).toContain('event.key === "Escape"');
+    expect(landingPage).toContain("setMenuOpen(false, true)");
+    expect(landingPage).toContain('mobileNavigation.addEventListener("change"');
   });
 });

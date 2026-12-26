@@ -8,6 +8,9 @@ import {
   compareProvidedMeasurements,
   sha256Text,
   replaySavedSimulationEvidence,
+  assertReplayableSimulationSource,
+  compileLocalSimulationSource,
+  MAX_SIMULATION_SOURCE_LENGTH,
 } from "../src/qasm-evidence.js";
 import { simulateProjection } from "../src/qasm-simulator.js";
 
@@ -175,5 +178,84 @@ describe("independent saved simulation replay", () => {
     );
     tamper(saved);
     await expect(replaySavedSimulationEvidence(saved)).rejects.toThrow();
+  });
+});
+
+describe("producer/replayer source-size symmetry", () => {
+  it("round trips the largest raw source with all 1024 normalized instructions", async () => {
+    const source = ("א" + "ְ".repeat(7)).repeat(1024);
+    expect(source.length).toBe(MAX_SIMULATION_SOURCE_LENGTH);
+    const qasm = compileIvritToOpenQasm(source);
+    const record = await createSimulationEvidence(
+      source,
+      qasm,
+      simulateProjection(qasm),
+    );
+    expect(record.simulation.gates).toHaveLength(1024);
+    expect(
+      new TextEncoder().encode(JSON.stringify(record, null, 2)).length,
+    ).toBeLessThan(512 * 1024);
+    expect(await replaySavedSimulationEvidence(record)).toEqual(record);
+  });
+  it("rejects a producer input above the replay bound without changing normalization", async () => {
+    const source = "א" + "ְ".repeat(MAX_SIMULATION_SOURCE_LENGTH);
+    const qasm = compileIvritToOpenQasm(source);
+    expect(() => assertReplayableSimulationSource(source)).toThrow("8,192");
+    await expect(
+      createSimulationEvidence(source, qasm, simulateProjection(qasm)),
+    ).rejects.toThrow("8,192");
+  });
+});
+
+describe("local editor source preprocessing", () => {
+  it.each(["3.0", "3.1"] as const)(
+    "preserves padded editor text while replaying existing %s projection",
+    async (version) => {
+      const raw = "\uFEFF  הָאאס\u00a0\t";
+      const projected = compileLocalSimulationSource(raw, version);
+      const expected =
+        version === "3.0"
+          ? compileIvritToOpenQasm(raw.trim())
+          : compileIvritToOpenQasm31(raw.trim());
+      expect(projected).toBe(expected);
+      const record = await createSimulationEvidence(
+        raw,
+        projected,
+        simulateProjection(projected),
+      );
+      expect(record.source).toBe(raw);
+      expect(record.normalizedSource).toBe("האאס");
+      expect(await replaySavedSimulationEvidence(record)).toEqual(record);
+      // This is local editor preprocessing, not a change to frozen canonical input.
+      expect(() => compileIvritToOpenQasm(raw)).toThrow();
+    },
+  );
+  it("bounds original text before trimming and cannot bypass the local size limit", async () => {
+    const raw = " ".repeat(MAX_SIMULATION_SOURCE_LENGTH - 1) + "א";
+    const projected = compileLocalSimulationSource(raw, "3.0");
+    const evidence = await createSimulationEvidence(
+      raw,
+      projected,
+      simulateProjection(projected),
+    );
+    expect(evidence.source).toBe(raw);
+    expect(await replaySavedSimulationEvidence(evidence)).toEqual(evidence);
+    const tooLong = " " + raw;
+    expect(() => compileLocalSimulationSource(tooLong, "3.0")).toThrow("8,192");
+    await expect(
+      createSimulationEvidence(
+        tooLong,
+        projected,
+        simulateProjection(projected),
+      ),
+    ).rejects.toThrow("8,192");
+    await expect(
+      replaySavedSimulationEvidence({ ...evidence, source: tooLong }),
+    ).rejects.toThrow("oversized");
+  });
+  it("does not silently remove internal space or non-ECMAScript edge controls", () => {
+    for (const value of ["א ב", "\u0085א", "\u001cא"]) {
+      expect(() => compileLocalSimulationSource(value, "3.0")).toThrow();
+    }
   });
 });

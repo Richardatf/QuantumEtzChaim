@@ -4,9 +4,22 @@ import {
   VOWELS,
   TIMING,
   DAGESH,
+  SHIN_DOT,
+  SIN_DOT,
   simulate,
   scanPhase,
 } from "./ivrit-torus";
+import { inspectTorusSourceHash } from "./torus-source-handoff";
+import {
+  compareControllerPayload,
+  compileController,
+  controllerConfigurationSnapshot,
+  controllerPayloadBytes,
+  replayControllerPacket,
+  verifyControllerPacket,
+  type ControllerPacket,
+} from "./torus-controller";
+import { editTorusKeyboard, TORUS_KEY_LETTERS } from "./torus-keyboard";
 const el = <T extends HTMLElement = HTMLElement>(id: string) =>
   document.getElementById(id) as T;
 const input = (id: string) => el<HTMLInputElement>(id);
@@ -16,6 +29,9 @@ const text = (id: string, value: string) => {
 };
 const program = el<HTMLTextAreaElement>("program");
 let addresses = defaultOptions().addresses;
+let packet: ControllerPacket | null = null;
+let packetEpoch = 0;
+let comparisonEpoch = 0;
 let result: ReturnType<typeof simulate> | null = null,
   cursor = 0,
   timer: number | null = null;
@@ -61,6 +77,7 @@ function stop() {
   text("play", "Play");
 }
 function stale() {
+  resetPacket();
   stop();
   result = null;
   el<HTMLButtonElement>("download").disabled = true;
@@ -189,20 +206,23 @@ function render() {
     else row.removeAttribute("aria-current");
   }
 }
+function readOptions() {
+  const v = (id: string) =>
+    input(id).value.trim() === "" ? NaN : Number(input(id).value);
+  return {
+    shortDelay: v("shortDelay"),
+    longDelay: v("longDelay"),
+    shortLoss: v("shortLoss") / 100,
+    longLoss: v("longLoss") / 100,
+    defaultTap: v("defaultTap") / 100,
+    phaseBiasDegrees: v("phaseBiasDegrees"),
+    addresses: [...addresses],
+  };
+}
 function run() {
   stale();
   try {
-    const v = (id: string) =>
-      input(id).value.trim() === "" ? NaN : Number(input(id).value);
-    result = simulate(program.value, {
-      shortDelay: v("shortDelay"),
-      longDelay: v("longDelay"),
-      shortLoss: v("shortLoss") / 100,
-      longLoss: v("longLoss") / 100,
-      defaultTap: v("defaultTap") / 100,
-      phaseBiasDegrees: v("phaseBiasDegrees"),
-      addresses,
-    });
+    result = simulate(program.value, readOptions());
     cursor = result.steps.length - 1;
     input("step").max = String(cursor);
     input("step").disabled = false;
@@ -296,34 +316,428 @@ el("download").addEventListener("click", () => {
   a.click();
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
+// A scan experiment is independent of the editor and its verified packet.
+// Only an explicit load transfers the best tested classical simulation setup.
+let scanPreview: ReturnType<typeof scanPhase> | null = null;
+function resetScan(message: string) {
+  scanPreview = null;
+  el<HTMLButtonElement>("loadScan").disabled = true;
+  el("scanDetails").hidden = true;
+  el("scanCandidates").replaceChildren();
+  text("scanBestSource", "");
+  text("scanResult", message);
+}
+function readScanSettings() {
+  const v = input("scanBias").value.trim();
+  return {
+    bias: v === "" ? NaN : Number(v),
+    port: select("scanPort").value as "A" | "B",
+  };
+}
 el("scan").addEventListener("click", () => {
+  resetScan("Preparing classical phase comparison…");
   try {
-    const v = input("scanBias").value.trim();
-    const scan = scanPhase(
-      v === "" ? NaN : Number(v),
-      select("scanPort").value as "A" | "B",
-    );
-    setOptions(scan.options);
-    program.value = scan.best.source;
-    run();
+    const { bias, port } = readScanSettings();
+    const scan = scanPhase(bias, port);
+    scanPreview = scan;
     text(
       "scanResult",
       scan.candidates.length +
-        " distinct settings tested; " +
+        " distinct simulated settings tested at " +
+        String(scan.options.phaseBiasDegrees) +
+        "° drift. Best tested: " +
         scan.best.vowel +
-        " selected, " +
+        ", " +
         pct(scan.best.power) +
-        " measured at Port " +
+        " simulated power at Port " +
         scan.port +
-        ". " +
-        scan.candidates.map((c) => c.vowel + " " + pct(c.power)).join(" · "),
+        ". Editor and current evidence unchanged.",
     );
+    text("scanBestSource", scan.best.source);
+    const rows = document.createDocumentFragment();
+    for (const c of scan.candidates) {
+      const li = document.createElement("li");
+      const name = document.createElement("span");
+      name.textContent = c.vowel + (c === scan.best ? " · Best tested" : "");
+      const phase = document.createElement("span");
+      phase.textContent = phaseDeg(c.phase);
+      const power = document.createElement("span");
+      power.textContent = pct(c.power);
+      li.append(name, phase, power);
+      rows.append(li);
+    }
+    el("scanCandidates").replaceChildren(rows);
+    el("scanDetails").hidden = false;
+    el<HTMLButtonElement>("loadScan").disabled = false;
   } catch (e) {
-    text("scanResult", e instanceof Error ? e.message : String(e));
+    resetScan(e instanceof Error ? e.message : String(e));
   }
 });
-for (const id of ["scanBias", "scanPort"])
-  el(id).addEventListener("input", () =>
-    text("scanResult", "Scan settings changed; run a new scan."),
+el("loadScan").addEventListener("click", () => {
+  if (!scanPreview) return;
+  const { bias, port } = readScanSettings();
+  if (
+    bias !== scanPreview.options.phaseBiasDegrees ||
+    port !== scanPreview.port
+  ) {
+    resetScan("Scan settings changed; run a new scan.");
+    return;
+  }
+  setOptions(scanPreview.options);
+  program.value = scanPreview.best.source;
+  stale();
+  resetScan(
+    "Best tested source and settings loaded as a draft. Run simulation when ready.",
   );
+  program.focus();
+});
+for (const id of ["scanBias", "scanPort"])
+  for (const event of ["input", "change"])
+    el(id).addEventListener(event, () =>
+      resetScan("Scan settings changed; run a new scan."),
+    );
 preset("zero");
+
+const clearHandoff = () => {
+  el("handoffPanel").hidden = true;
+  text("handoffSource", "");
+  if (location.hash.startsWith("#torus-profile="))
+    history.replaceState(null, "", location.pathname + location.search);
+};
+function showHandoff() {
+  clearHandoffPanelOnly();
+  const handoff = inspectTorusSourceHash(location.hash);
+  if (handoff.kind === "none") return;
+  el("handoffPanel").hidden = false;
+  if (handoff.kind === "error") {
+    text("handoffStatus", "Source rejected: " + handoff.message);
+    el<HTMLButtonElement>("loadHandoff").disabled = true;
+    return;
+  }
+  text(
+    "handoffStatus",
+    handoff.count + " optical-profile letters ready for review.",
+  );
+  text("handoffSource", handoff.source);
+  el<HTMLButtonElement>("loadHandoff").disabled = false;
+}
+function clearHandoffPanelOnly() {
+  el("handoffPanel").hidden = true;
+  text("handoffSource", "");
+  text("handoffStatus", "");
+  el<HTMLButtonElement>("loadHandoff").disabled = true;
+}
+el("loadHandoff").addEventListener("click", () => {
+  const handoff = inspectTorusSourceHash(location.hash);
+  if (handoff.kind !== "ready") {
+    showHandoff();
+    return;
+  }
+  program.value = handoff.source;
+  stale();
+  clearHandoff();
+  text(
+    "status",
+    "Incoming source loaded. Review and run simulation when ready.",
+  );
+  program.focus();
+});
+el("dismissHandoff").addEventListener("click", clearHandoff);
+window.addEventListener("hashchange", showHandoff);
+showHandoff();
+
+function makeKey(
+  container: string,
+  key: string,
+  label: string,
+  description: string,
+  hebrew = false,
+) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = label;
+  button.title = description;
+  button.setAttribute("aria-label", description);
+  button.dataset.key = key;
+  if (hebrew) {
+    button.lang = "he";
+    button.dir = "rtl";
+  }
+  button.addEventListener("click", (event) => {
+    const edit = editTorusKeyboard(
+      program.value,
+      program.selectionStart,
+      program.selectionEnd,
+      key,
+    );
+    if (edit.message) {
+      text("keyboardStatus", edit.message);
+      return;
+    }
+    if (edit.value !== program.value) {
+      program.value = edit.value;
+      stale();
+    }
+    program.setSelectionRange(edit.caret, edit.caret);
+    if (event.detail > 0) {
+      program.focus({ preventScroll: true });
+      program.setSelectionRange(edit.caret, edit.caret);
+    }
+    text(
+      "keyboardStatus",
+      description + " applied. Review the sequence before running.",
+    );
+  });
+  el(container).append(button);
+}
+for (const [i, letter] of TORUS_KEY_LETTERS.entries())
+  makeKey(
+    "keyboardLetters",
+    letter,
+    letter,
+    "Hebrew letter " + letter + (i >= 22 ? " (final form)" : ""),
+    true,
+  );
+for (const vowel of VOWELS)
+  if (vowel.mark)
+    makeKey(
+      "keyboardVowels",
+      vowel.mark,
+      "◌" + vowel.mark,
+      vowel.name + " · phase " + phaseDeg(vowel.phase),
+      true,
+    );
+makeKey(
+  "keyboardOrthography",
+  DAGESH,
+  "בּ Dagesh · 50/50",
+  "Dagesh · balanced 50/50 coupling",
+);
+makeKey(
+  "keyboardOrthography",
+  "ש" + SHIN_DOT,
+  "שׁ Shin",
+  "Insert pointed Shin",
+  true,
+);
+makeKey(
+  "keyboardOrthography",
+  "ש" + SIN_DOT,
+  "שׂ Sin",
+  "Insert pointed Sin",
+  true,
+);
+makeKey(
+  "keyboardOrthography",
+  SHIN_DOT,
+  "◌ׁ Add Shin dot",
+  "Add Shin dot to existing ש",
+  true,
+);
+makeKey(
+  "keyboardOrthography",
+  SIN_DOT,
+  "◌ׂ Add Sin dot",
+  "Add Sin dot to existing ש",
+  true,
+);
+for (const timing of TIMING)
+  if (timing.mark)
+    makeKey(
+      "keyboardTiming",
+      timing.mark,
+      "◌" + timing.mark + " " + timing.name,
+      timing.name,
+    );
+for (const [key, label] of [
+  ["space", "Space"],
+  ["backspace", "Backspace"],
+  ["remove-mark", "Remove mark"],
+  ["clear", "Clear sequence"],
+] as const)
+  makeKey("keyboardEdit", key, label, label);
+
+function resetPacket() {
+  packetEpoch++;
+  comparisonEpoch++;
+  packet = null;
+  input("compareBinary").disabled = true;
+  input("compareBinary").value = "";
+  text("binaryComparisonStatus", "");
+  text(
+    "packetStatus",
+    "Compile the current program or inspect an exported packet.",
+  );
+  text("packetHex", "—");
+  text("packetDigest", "—");
+  text("packetSource", "—");
+  el<HTMLDetailsElement>("packetConfiguration").open = false;
+  el("packetConfiguration").hidden = true;
+  el("packetParameters").replaceChildren();
+  el("packetAddresses").replaceChildren();
+  for (const id of ["replayPacket", "downloadPacket", "downloadBinary"])
+    el<HTMLButtonElement>(id).disabled = true;
+}
+function showPacket(value: ControllerPacket, label: string) {
+  packet = value;
+  input("compareBinary").disabled = false;
+  text(
+    "packetStatus",
+    label +
+      ": " +
+      value.instructionCount +
+      " instructions, " +
+      value.hex.length / 2 +
+      " binary bytes. Source and configuration bound to SHA-256.",
+  );
+  text("packetHex", value.hex.match(/.{4}/g)!.join(" "));
+  text("packetDigest", value.sha256);
+  text("packetSource", value.source);
+  const snapshot = controllerConfigurationSnapshot(value);
+  const parameters = document.createDocumentFragment();
+  for (const row of snapshot.parameters) {
+    const term = document.createElement("dt");
+    term.textContent = row.label;
+    const cell = document.createElement("dd");
+    cell.dataset.parameter = row.key;
+    cell.textContent = row.value;
+    parameters.append(term, cell);
+  }
+  el("packetParameters").replaceChildren(parameters);
+  const addresses = document.createDocumentFragment();
+  for (const row of snapshot.addresses) {
+    const tr = document.createElement("tr");
+    const index = document.createElement("th");
+    index.scope = "row";
+    index.textContent = String(row.address);
+    const letter = document.createElement("td");
+    letter.lang = "he";
+    letter.dir = "rtl";
+    letter.textContent = row.letter;
+    const coupling = document.createElement("td");
+    coupling.className = "packet-mono";
+    coupling.dataset.address = String(row.address);
+    coupling.textContent = row.value;
+    tr.append(index, letter, coupling);
+    addresses.append(tr);
+  }
+  el("packetAddresses").replaceChildren(addresses);
+  el("packetConfiguration").hidden = false;
+  for (const id of ["replayPacket", "downloadPacket", "downloadBinary"])
+    el<HTMLButtonElement>(id).disabled = false;
+}
+function fileDownload(content: Blob, name: string) {
+  const url = URL.createObjectURL(content);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  a.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+el("compilePacket").addEventListener("click", async () => {
+  resetPacket();
+  const epoch = packetEpoch;
+  text("packetStatus", "Compiling and checking numeric controls…");
+  try {
+    const result = await compileController(program.value, readOptions());
+    if (epoch === packetEpoch) showPacket(result, "Compiled");
+  } catch (e) {
+    if (epoch === packetEpoch)
+      text("packetStatus", e instanceof Error ? e.message : String(e));
+  }
+});
+input("importPacket").addEventListener("change", async () => {
+  const f = input("importPacket").files?.[0];
+  input("importPacket").value = "";
+  if (!f) return;
+  resetPacket();
+  const epoch = packetEpoch;
+  text("packetStatus", "Verifying imported packet…");
+  try {
+    if (f.size > 64000)
+      throw Error("Controller packet exceeds the 64 KB limit.");
+    const result = await verifyControllerPacket(JSON.parse(await f.text()));
+    if (epoch === packetEpoch)
+      showPacket(result, "Verified import; editor unchanged");
+  } catch (e) {
+    if (epoch === packetEpoch)
+      text("packetStatus", e instanceof Error ? e.message : String(e));
+  }
+});
+el("replayPacket").addEventListener("click", async () => {
+  if (!packet) return;
+  const epoch = packetEpoch,
+    value = packet;
+  try {
+    const result = await replayControllerPacket(value);
+    if (epoch === packetEpoch)
+      text(
+        "packetStatus",
+        "Exact classical replay matched " +
+          result.instructionCount +
+          " bins. Final detected power: Port A " +
+          pct(result.finalBinary.outputShort) +
+          ", Port B " +
+          pct(result.finalBinary.outputLong) +
+          ". No hardware operated.",
+      );
+  } catch (e) {
+    if (epoch === packetEpoch)
+      text("packetStatus", e instanceof Error ? e.message : String(e));
+  }
+});
+el("downloadPacket").addEventListener("click", () => {
+  if (packet)
+    fileDownload(
+      new Blob([JSON.stringify(packet, null, 2)], { type: "application/json" }),
+      "ivrit-torus-controller.json",
+    );
+});
+el("downloadBinary").addEventListener("click", async () => {
+  if (!packet) return;
+  const epoch = packetEpoch,
+    value = packet;
+  try {
+    const bytes = await controllerPayloadBytes(value);
+    if (epoch === packetEpoch)
+      fileDownload(
+        new Blob([new Uint8Array(bytes)], { type: "application/octet-stream" }),
+        "ivrit-torus-controller.bin",
+      );
+  } catch (e) {
+    if (epoch === packetEpoch)
+      text("packetStatus", e instanceof Error ? e.message : String(e));
+  }
+});
+
+input("compareBinary").addEventListener("change", async () => {
+  const file = input("compareBinary").files?.[0];
+  input("compareBinary").value = "";
+  if (!file || !packet) return;
+  const epoch = packetEpoch;
+  const comparison = ++comparisonEpoch;
+  const value = packet;
+  const current = () => epoch === packetEpoch && comparison === comparisonEpoch;
+  text("binaryComparisonStatus", "Comparing companion binary…");
+  try {
+    if (!file.size || file.size > 256 || file.size % 2)
+      throw Error("Raw binary must contain 1–128 aligned 16-bit instructions.");
+    const result = await compareControllerPayload(
+      value,
+      new Uint8Array(await file.arrayBuffer()),
+    );
+    if (current())
+      text(
+        "binaryComparisonStatus",
+        "Exact byte match: " +
+          result.byteCount +
+          " bytes agree with verified JSON. No simulation or hardware operated.",
+      );
+  } catch (e) {
+    if (current())
+      text(
+        "binaryComparisonStatus",
+        e instanceof Error ? e.message : String(e),
+      );
+  }
+});

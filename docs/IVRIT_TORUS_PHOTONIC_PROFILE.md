@@ -1,4 +1,4 @@
-# Ivrit Torus Photonic Profile 0.1
+# Ivrit Torus Photonic Profile 0.2
 
 A proposed **classical** two-loop coherent-field simulation. This standalone
 research branch cannot execute canonical IvritCode instructions, OpenQASM,
@@ -60,3 +60,30 @@ Only after owner review: integrate the distinct profile into IvritCode's
 optional source handoff, add an independent numerical reference, then explore
 physical controller APIs and calibrated hardware constraints with a photonics
 laboratory. No physical device is operated by this software.
+
+## Optional source-only handoff
+
+IvritCode can link its first-program text to the optical lab using the
+fragment `#torus-profile=ivrit-torus-photonic-0.2&source=<encoded Hebrew>`.
+Only source travels, not registers, traces, passports or execution settings.
+The receiver validates the exact version, field count, size and the optical
+grammar before displaying a review card. Source remains inert until the user
+explicitly loads it; loading clears the old optical result but does not run
+the program. Dismissing preserves the existing editor and simulation.
+The fragment is removed from the visible URL when loaded or dismissed;
+like any link, a copied URL or browser history can expose its source text.
+
+## On-screen Hebrew keyboard
+
+The keyboard has 22 letter identities and five final forms with right-to-left
+entry, supported niqqud, dagesh and two supported cantillation controls.
+It inserts at the editor caret, replaces selected graphemes, attaches marks
+to a preceding or selected letter, and replaces a previous mark of the same
+control category. Backspace removes the preceding grapheme; Remove mark
+removes a single combining mark. Unsupported marks are not offered and
+typed unsupported source still fails the optical parser. Edits invalidate
+the previous run; there is no automatic execution.
+
+### Orthographic extension in 0.2
+
+Shin dot (U+05C1) and Sin dot (U+05C2) are mutually exclusive and valid only on ש. They preserve the displayed and exported source but do not change the address or optical field. Dagesh remains the explicit balanced splitter control. The preceding 0.1 source-link grammar remains accepted for its original supported marks. 0.2 reports its own profile version in run JSON.

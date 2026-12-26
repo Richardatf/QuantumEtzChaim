@@ -655,6 +655,23 @@
         min-width: 48px;
         accent-color: var(--cyan);
       }
+      .qasm-circuit-pages {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 16px;
+      }
+      .qasm-circuit-pages:empty {
+        display: none;
+      }
+      .qasm-circuit-pages select {
+        max-width: 100%;
+        min-height: 44px;
+        background: #07100f;
+        color: var(--ivory);
+        border: 1px solid var(--line);
+      }
       .qasm-gate-cell {
         color: var(--cyan);
         font-weight: 600;
@@ -921,6 +938,7 @@
           background: rgba(7, 16, 15, 0.99);
           box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45);
           opacity: 0;
+          visibility: hidden;
           transform: translateY(-8px);
           pointer-events: none;
           transition:
@@ -933,6 +951,7 @@
           overflow-y: auto;
           border-width: 1px;
           opacity: 1;
+          visibility: visible;
           transform: translateY(0);
           pointer-events: auto;
         }
@@ -1632,7 +1651,11 @@
               <h3>Try a program.</h3>
               <p>
                 Use Hebrew letters only. Niqqud and cantillation are stripped;
-                final forms are normalized. Try
+                final forms are normalized. The browser accepts up to 1,024
+                normalized instructions and 8,192 original characters (including
+                surrounding whitespace) for evidence replay. Surrounding
+                whitespace is ignored for projection but kept in the saved
+                source record. Try
                 <span lang="he" dir="rtl">אור</span> or
                 <span lang="he" dir="rtl">שלום</span>. For an ideal Bell-pair
                 example, try the synthetic instruction sequence
@@ -1765,6 +1788,7 @@
                 <tbody id="qasm-histogram"></tbody>
               </table>
             </div>
+            <div id="qasm-circuit-pages" class="qasm-circuit-pages"></div>
             <div
               class="qasm-sim-table"
               id="qasm-circuit"
@@ -2128,29 +2152,52 @@
     </footer>
 
     <script type="module">
-      import {
-        compileIvritToOpenQasmVersion,
-        IVRIT_OPENQASM_GATES,
-      } from "./src/openqasm.ts";
+      import { IVRIT_OPENQASM_GATES } from "./src/openqasm.ts";
       import {
         clearSimulation,
         downloadCompiledQasm,
         renderSimulation,
       } from "./src/qasm-simulator-ui.ts";
       import { wireQasmHandoff } from "./src/qasm-handoff-ui.ts";
+      import { compileLocalSimulationSource } from "./src/qasm-evidence.ts";
 
       const menuToggle = document.querySelector(".menu-toggle");
       const primaryNav = document.querySelector("#primary-nav");
-      menuToggle?.addEventListener("click", () => {
-        const open = primaryNav?.dataset.open !== "true";
+      const mobileNavigation = window.matchMedia("(max-width: 900px)");
+      function setMenuOpen(open, restoreFocus = false) {
+        if (restoreFocus) menuToggle?.focus();
         if (primaryNav) primaryNav.dataset.open = String(open);
-        menuToggle.setAttribute("aria-expanded", String(open));
+        menuToggle?.setAttribute("aria-expanded", String(open));
+      }
+      menuToggle?.addEventListener("click", () => {
+        setMenuOpen(primaryNav?.dataset.open !== "true");
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && primaryNav?.dataset.open === "true") {
+          setMenuOpen(false, true);
+        }
+      });
+      document.addEventListener("click", (event) => {
+        if (
+          primaryNav?.dataset.open === "true" &&
+          event.target instanceof Node &&
+          !primaryNav.contains(event.target) &&
+          !menuToggle?.contains(event.target)
+        ) {
+          setMenuOpen(false, primaryNav.contains(document.activeElement));
+        }
       });
       primaryNav?.querySelectorAll("a").forEach((link) => {
         link.addEventListener("click", () => {
-          primaryNav.dataset.open = "false";
-          menuToggle?.setAttribute("aria-expanded", "false");
+          if (mobileNavigation.matches) setMenuOpen(false, true);
         });
+      });
+      mobileNavigation.addEventListener("change", () => {
+        setMenuOpen(
+          false,
+          mobileNavigation.matches &&
+            Boolean(primaryNav?.contains(document.activeElement)),
+        );
       });
 
       const nodeData = {
@@ -2299,9 +2346,9 @@
       function renderQasm() {
         clearSimulation();
         try {
-          const source = sourceInput.value.trim();
+          const source = sourceInput.value;
           const version = versionInput.value;
-          qasmOutput.textContent = compileIvritToOpenQasmVersion(
+          qasmOutput.textContent = compileLocalSimulationSource(
             source,
             version,
             3,
@@ -2325,7 +2372,7 @@
         renderQasm();
         if (qasmStatus.dataset.state === "valid")
           renderSimulation(
-            sourceInput.value.trim(),
+            sourceInput.value,
             qasmOutput.textContent,
             document.querySelector("#qasm-samples").value,
             document.querySelector("#qasm-seed").value,
